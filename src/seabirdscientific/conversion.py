@@ -604,8 +604,8 @@ def convert_sbe43_oxygen(
         correction
     :param window_size: size of the window to use for tau correction, if
         applicable, in seconds
-    :param sample_interval: sample rate of the data to be used for tau
-        correction, if applicable. In seconds.
+    :param sample_interval: time between samples, in seconds. Used for
+        tau correction and hysteresis correction, if applicable.
     :param units: the units to return the oxygen values in. Options are:
         ml/l, mg/l, umol/kg, umol/l, dov/dt, saturation_percent, raw_voltage
         Defaults to ml/l.
@@ -634,17 +634,21 @@ def convert_sbe43_oxygen(
 
     correct_ox_voltages = voltage.copy()
     if apply_hysteresis_correction:
+        # All Equation info from APPLICATION NOTE NO. 64-3 (Appendix).
+        # Oxnewvolts(i) = ((Oxvolts(i) + Oxnewvolts(i-1) * C * D) - Oxvolts(i-1) * C) / D
+        # The recursion uses the previous corrected voltage in the first
+        # term and the previous uncorrected voltage in the second, so the
+        # uncorrected voltages are kept separate from the corrected ones.
+        ox_volts = voltage + coefs.v_offset
+        ox_volts_new = ox_volts.copy()
+        c = np.exp(-1 * sample_interval / coefs.h3)
         # Hysteresis starts at 1 because 0 can't be corrected
-        for i in range(1, len(correct_ox_voltages)):
-            # All Equation info from APPLICATION NOTE NO. 64-3
+        for i in range(1, len(ox_volts)):
             d = 1 + coefs.h1 * (np.exp(pressure[i] / coefs.h2) - 1)
-            c = np.exp(-1 * sample_interval / coefs.h3)
-            ox_volts = correct_ox_voltages[i] + coefs.v_offset
-
-            prev_ox_volts_new = correct_ox_voltages[i - 1] + coefs.v_offset
-            ox_volts_new = ((ox_volts + prev_ox_volts_new * c * d) - (prev_ox_volts_new * c)) / d
-            ox_volts_final = ox_volts_new - coefs.v_offset
-            correct_ox_voltages[i] = ox_volts_final
+            ox_volts_new[i] = (
+                (ox_volts[i] + ox_volts_new[i - 1] * c * d) - (ox_volts[i - 1] * c)
+            ) / d
+        correct_ox_voltages = ox_volts_new - coefs.v_offset
 
     if units == "raw_voltage":
         # Return the corrected voltage values if the user wants raw voltage
