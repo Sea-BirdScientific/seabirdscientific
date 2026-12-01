@@ -3227,7 +3227,7 @@ wheels = [
 
 [[package]]
 name = "seabirdscientific"
-version = "3.1.3"
+version = "3.1.4"
 source = { editable = "." }
 dependencies = [
     { name = "gsw" },
