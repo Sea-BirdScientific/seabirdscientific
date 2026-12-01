@@ -523,6 +523,50 @@ class TestConvertSBE43Oxygen:
         request.node.return_value = result.tolist()
         assert np.allclose(result, expected, rtol=0, atol=1e-3)
 
+    def test_hysteresis_correction_matches_application_note_64_3(self):
+        # The surface data above barely exercises hysteresis, so this uses a
+        # synthetic deep profile: 1 dbar/s to 2000 dbar and back at 4 Hz,
+        # with a voltage step at 500 dbar.
+        coefs = tc.oxygen_43_coefs_sn1686
+        interval = 0.25
+        pressure = np.concatenate([np.arange(0, 2000, interval), np.arange(2000, 0, -interval)])
+        voltage = np.where(pressure < 500, 2.4, 1.6)
+        original_voltage = voltage.copy()
+        temperature = np.full_like(pressure, 10.0)
+        salinity = np.full_like(pressure, 35.0)
+
+        result = dc.convert_sbe43_oxygen(
+            voltage,
+            temperature,
+            pressure,
+            salinity,
+            coefs,
+            apply_hysteresis_correction=True,
+            sample_interval=interval,
+            units="raw_voltage",
+        )
+
+        # Application Note 64-3 (rev. 1/2024), Appendix: the previous
+        # corrected voltage in the first term, the previous uncorrected
+        # voltage in the second
+        ox_volts = voltage + coefs.v_offset
+        ox_new_volts = ox_volts.copy()
+        c = np.exp(-interval / coefs.h3)
+        for i in range(1, len(ox_volts)):
+            d = 1 + coefs.h1 * (np.exp(pressure[i] / coefs.h2) - 1)
+            ox_new_volts[i] = (
+                (ox_volts[i] + ox_new_volts[i - 1] * c * d) - ox_volts[i - 1] * c
+            ) / d
+        expected = ox_new_volts - coefs.v_offset
+
+        assert np.allclose(result, expected, rtol=0, atol=1e-9)
+        # The correction is substantial at depth: about 7 mV at 2000 dbar
+        bottom = np.argmax(pressure)
+        assert result[bottom] - voltage[bottom] > 5e-3
+        assert result[0] == voltage[0]
+        # The input array is left unchanged
+        assert np.array_equal(voltage, original_voltage)
+
     def test_convert_sbe43_oxygen_from_hex_with_tau_correction(self, request):
         # fmt: off
         # From SBE19plus_01906398_2019_07_15_0033.hex

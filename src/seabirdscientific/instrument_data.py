@@ -421,14 +421,54 @@ def _read_seasoft_cnv_file(filepath: Path | str) -> xr.Dataset:
                 data_lines = cnv.readlines()
                 break
 
+    sbs_names = [dataset[measurand].attrs["sbs_name"] for measurand in dataset.data_vars]
     np_data = np.array(
-        [np.fromstring(dl.replace("-", " -").replace("e -", "e-"), sep=" ") for dl in data_lines]
+        [_parse_seasoft_cnv_data_line(line, sbs_names) for line in data_lines if line.strip()]
     )
 
     for n, measurand in enumerate(list(dataset.data_vars)):
         dataset[measurand].data = np_data[:, n]
 
     return dataset
+
+
+#: Width of each column in the data lines of a SeaSoft .cnv file
+SEASOFT_CNV_FIELD_WIDTH = 11
+
+
+def _parse_seasoft_cnv_data_line(line: str, sbs_names: list[str]) -> np.ndarray:
+    """Parses one data line of a SeaSoft .cnv file
+
+    SeaSoft writes every value in a column 11 characters wide, so lines
+    of that layout are split by position. Splitting on whitespace fails
+    when a value contains spaces or fills its column. Other lines are
+    split on whitespace.
+
+    :param line: one data line, after the *END* line
+    :param sbs_names: the SBS variable name of each column, in order
+
+    :return: the values of the line, one per column
+    """
+    line = line.rstrip("\r\n")
+    width = SEASOFT_CNV_FIELD_WIDTH
+    if len(line) == width * len(sbs_names):
+        values = np.empty(len(sbs_names))
+        try:
+            for n, sbs_name in enumerate(sbs_names):
+                field = line[n * width : (n + 1) * width]
+                if sbs_name == "mod":
+                    # The SBE 911plus modulo word is written as the last
+                    # three bytes of the scan (pressure temperature,
+                    # status, modulo count) in 4, 3 and 4 characters,
+                    # e.g. " 141242  98". The header's span gives the
+                    # modulo count, 0 to 255.
+                    field = field[-4:]
+                values[n] = float(field)
+            return values
+        except ValueError:
+            pass  # not SeaSoft's layout after all
+
+    return np.fromstring(line.replace("-", " -").replace("e -", "e-"), sep=" ")
 
 
 def _column_array(values: list | tuple) -> np.ndarray:
