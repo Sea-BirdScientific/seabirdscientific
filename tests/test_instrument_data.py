@@ -75,6 +75,50 @@ class TestReadCnvFile:
         expected_first_values = [float(v) for v in first_data_line.split()]
         assert first_values == expected_first_values
 
+    # A minimal SeaSoft .cnv. Data lines are added by the tests below.
+    seasoft_cnv_header = (
+        "* Sea-Bird SBE 9 Data File:\n"
+        "# nquan = 4\n"
+        "# nvalues = 2\n"
+        "# name 0 = prDM: Pressure, Digiquartz [db]\n"
+        "# name 1 = mod: Modulo Word\n"
+        "# name 2 = timeS: Time, Elapsed [seconds]\n"
+        "# name 3 = flag:  0.000e+00\n"
+        "# interval = seconds: 0.0416667\n"
+        "*END*\n"
+    )
+
+    def test_read_cnv_seasoft_fixed_width(self, tmp_path):
+        """SeaSoft writes 11-character columns. The modulo word has spaces
+        inside its column, and a value can fill its column, so neither can
+        be split on whitespace."""
+        cnv = tmp_path / "fixed_width.cnv"
+        cnv.write_text(
+            self.seasoft_cnv_header
+            # mod written as pressure temperature, status and modulo count
+            + "      1.728 142  2  95      0.000  0.000e+00\n"
+            # the middle mod value fills its 3 characters; timeS fills 11
+            + "      1.752 141242  9812345.67890  0.000e+00\n"
+        )
+        dataset = si.read_cnv_file(cnv, "seasoft")
+
+        assert dataset["prDM"].values.tolist() == [1.728, 1.752]
+        assert dataset["mod"].values.tolist() == [95, 98]
+        assert dataset["timeS"].values.tolist() == [0.0, 12345.6789]
+        assert dataset["flag"].values.tolist() == [0.0, 0.0]
+
+    def test_read_cnv_seasoft_whitespace_separated(self, tmp_path):
+        """Lines that aren't in SeaSoft's fixed-width layout are split on
+        whitespace, as before."""
+        cnv = tmp_path / "whitespace.cnv"
+        cnv.write_text(self.seasoft_cnv_header + "1.728 95 0.000 0.0\n1.752 98 0.042-1.0\n")
+        dataset = si.read_cnv_file(cnv, "seasoft")
+
+        assert dataset["prDM"].values.tolist() == [1.728, 1.752]
+        assert dataset["mod"].values.tolist() == [95, 98]
+        assert dataset["timeS"].values.tolist() == [0.0, 0.042]
+        assert dataset["flag"].values.tolist() == [0.0, -1.0]
+
     def test_read_cnv_fathom(self):
         filepath = test_data / "SBE19plus_01906398_2019_07_15_0033.cnv"
         dataset = si.read_cnv_file(filepath)
