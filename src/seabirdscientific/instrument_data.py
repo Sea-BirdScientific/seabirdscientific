@@ -484,7 +484,7 @@ def _column_array(values: list | tuple) -> np.ndarray:
     """
     values_array = np.asarray(values)
     if np.issubdtype(values_array.dtype, np.datetime64):
-        return values_array
+        return values_array.astype("datetime64[ns]")
 
     try:
         return np.array(values, dtype=float)
