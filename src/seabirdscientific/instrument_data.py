@@ -1202,14 +1202,13 @@ def _create_hex_from_seafet_decimal(
     # A SeapHox2 always has a CTD and oxygen sensor, a SeaFET2 only if enabled
     has_ctd = sub_model == SubModel.SeapHox2 or SensorID.TEMPERATURE in enabled_sensors
 
-    raw_sensor_order = [
-        SensorID.SEAFET_PH_EXTERNAL,
-        SensorID.SEAFET_PH_INTERNAL,
-        SensorID.SEAFET_TEMPERATURE,
-        SensorID.PH_VK,
-        SensorID.PH_IB,
-        SensorID.PH_IK,
-    ]
+    # A deep SeapHox2 has no internal pH or pH temperature, so only use what is enabled
+    raw_sensor_order = [SensorID.SEAFET_PH_EXTERNAL]
+    if SensorID.SEAFET_PH_INTERNAL in enabled_sensors:
+        raw_sensor_order.append(SensorID.SEAFET_PH_INTERNAL)
+    if SensorID.SEAFET_TEMPERATURE in enabled_sensors:
+        raw_sensor_order.append(SensorID.SEAFET_TEMPERATURE)
+    raw_sensor_order += [SensorID.PH_VK, SensorID.PH_IB, SensorID.PH_IK]
     if has_ctd:
         raw_sensor_order = (
             [SensorID.TEMPERATURE]
@@ -1259,13 +1258,15 @@ def _create_hex_from_seafet_decimal(
             )
 
         for sensor_id in (SensorID.SEAFET_PH_EXTERNAL, SensorID.SEAFET_PH_INTERNAL):
-            result += _sensor_to_hex(int(raw[sensor_id]), sensor_id, sub_model)
+            if sensor_id in raw:
+                result += _sensor_to_hex(int(raw[sensor_id]), sensor_id, sub_model)
 
-        ph_temperature = int(raw[SensorID.SEAFET_TEMPERATURE])
-        if ph_temperature == 0xFFFFFFFF:
-            # The invalid temperature marker is stored in a 24 bit field
-            ph_temperature = 0xFFFFFF
-        result += _sensor_to_hex(ph_temperature, SensorID.SEAFET_TEMPERATURE, sub_model)
+        if SensorID.SEAFET_TEMPERATURE in raw:
+            ph_temperature = int(raw[SensorID.SEAFET_TEMPERATURE])
+            if ph_temperature == 0xFFFFFFFF:
+                # The invalid temperature marker is stored in a 24 bit field
+                ph_temperature = 0xFFFFFF
+            result += _sensor_to_hex(ph_temperature, SensorID.SEAFET_TEMPERATURE, sub_model)
 
         for sensor_id in (SensorID.PH_VK, SensorID.PH_IB, SensorID.PH_IK):
             result += _sensor_to_hex(int(raw[sensor_id]), sensor_id, sub_model)

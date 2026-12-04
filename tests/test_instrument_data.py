@@ -1247,6 +1247,32 @@ class TestHexFromDecimal:
             == "03D7210A216F080AC305D429615C18BBC2DA94D7A1B0DFFFFFFF000000FFFFFFCA965D7C36392ED7CC6B0108"
         )
 
+    def test_deep_seapHOx(self):
+        raw_decimal = "DSPHOX00391,2026-12-04T00:00:15, 0000,  236492, 4618577, 5145041, 8379893, 8385459,  553821,  2193, 2622.719, 17.142, 0.601499, 23856, 65532"
+        enabled_sensors = [
+            si.SensorID.TEMPERATURE,
+            si.SensorID.CONDUCTIVITY,
+            si.SensorID.STRAIN_GAUGE_PRESSURE,
+            si.SensorID.STRAIN_GAUGE_PRESSURE_TEMPERATURE,
+            si.SensorID.SBE63_DISSOLVED_OXYGEN_PHASE,
+            si.SensorID.SBE63_DISSOLVED_OXYGEN_TEMPERATURE,
+            si.SensorID.SEAFET_PH_EXTERNAL,
+            si.SensorID.PH_VK,
+            si.SensorID.PH_IB,
+            si.SensorID.PH_IK,
+            si.SensorID.RELATIVE_HUMIDITY,
+            si.SensorID.INTERNAL_TEMPERATURE,
+            si.SensorID.INSTRUMENT_DATE_TIME,
+            si.SensorID.ERROR_FLAG,
+        ]
+
+        hex_data = si.create_hex_from_decimal(si.SubModel.SeapHox2, raw_decimal, enabled_sensors)
+
+        assert (
+            hex_data
+            == "039BCC0A3EB808735D0891296A58186FDB4679514E81D17FDDF57FF3B3FFF5D332A4BF0F0000"
+        )
+
     def test_pHyre(self):
         raw_decimal = "PHYRE00000,2026-10-14T21:20:45, 0008,  697306,  697363, 5224628, 5223202, 5822273, 5740997, 10025739"
         enabled_sensors = [
