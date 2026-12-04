@@ -1,6 +1,6 @@
 [project]
 name = "seabirdscientific"
-version = "4.0.0a19"
+version = "4.0.0a20"
 description = "Sea-Bird Scientific Community Toolkit"
 readme = "README.md"
 license = "MIT"
@@ -12,7 +12,7 @@ authors = [
     {name = "Dane Lucas", email = "dlucas@seabird.com"},
     {name = "Eric Rehm", email = "erehm@seabird.com"},
     {name = "Bruce Rhoades", email = "brhoades@seabird.com"},
-    {name = "Jesse Templin", email = "jtemplin@seabird.com"},
+    {name = "Jesse Templin"},
 ]
 requires-python = ">=3.11"
 classifiers = [

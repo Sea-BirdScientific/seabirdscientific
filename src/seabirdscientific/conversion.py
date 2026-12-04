@@ -1681,8 +1681,13 @@ def _compute_rolling_average(
     if window_size <= 0:
         raise ValueError("Window size must be a positive integer.")
 
-    # Calculate the number of samples in the rolling window
-    num_samples = int(window_size / sample_interval)
+    # Calculate the number of samples in the rolling window. If the sample interval
+    # is at least as long as the window (e.g. a moored 16plus sampling every 1800 s),
+    # or is unknown, no averaging is possible, so use each sample on its own.
+    if sample_interval is None or not np.isfinite(sample_interval) or sample_interval <= 0:
+        num_samples = 1
+    else:
+        num_samples = max(1, int(window_size / sample_interval))
 
     # determine padding needed before
     pad_before = num_samples - 1
