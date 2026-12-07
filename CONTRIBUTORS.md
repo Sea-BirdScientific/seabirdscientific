@@ -11,13 +11,13 @@ accept and merge pull requests.
 | Dane Lucas | [SBS-dlucas](https://github.com/SBS-dlucas) |
 | Eric Rehm | [SBS-EREHM](https://github.com/SBS-EREHM) |
 | Bruce Rhoades | [SBS-BRhoades](https://github.com/SBS-BRhoades) |
-| Jesse Templin | [SBS-jtemplin](https://github.com/SBS-jtemplin) |
 
 ## Other Contributors
 
 | Name | GitHub |
 | ---- | ------ |
-| Lucas Christensen | [SBS-lchristensen](https://github.com/SBS-lchristensen) |
+| Jesse Templin | |
+| Lucas Christensen | |
 | Keegan Wright | [ONC-KWright](https://github.com/ONC-KWright) |
 | Arlo White | [arlowhite](https://github.com/arlowhite) |
 | Peter Jansen | [petejan](https://github.com/petejan) |

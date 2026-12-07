@@ -185,6 +185,28 @@ class TestDigiquartzPressure:
         request.node.return_value = result.tolist()
         assert np.allclose(expected, result, rtol=0, atol=1e-3)
 
+    @pytest.mark.parametrize("sample_interval", [30, 1800, float("nan"), None])
+    def test_convert_pressure_digiquartz_long_or_unknown_interval(self, sample_interval):
+        # Sample intervals >= the 30 s averaging window (e.g. moored 16plus) or an
+        # unknown interval should convert each sample without averaging, not raise
+        result = dc.convert_pressure_digiquartz(
+            self.test_pressure_vals,
+            self.test_compensation_vals,
+            tc.pressure_digiquartz_coefs_sn5102,
+            "dbar",
+            sample_interval,
+        )
+        unaveraged = dc.convert_pressure_digiquartz(
+            self.test_pressure_vals,
+            self.test_compensation_vals,
+            tc.pressure_digiquartz_coefs_sn5102,
+            "dbar",
+            30,
+        )
+        assert result.shape == self.test_pressure_vals.shape
+        assert np.all(np.isfinite(result))
+        assert np.allclose(result, unaveraged)
+
 
 class TestConductivity19plus:
     cnv_path = test_data / "19plus_V2_CTD-processing_example.cnv"
