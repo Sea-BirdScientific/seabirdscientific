@@ -223,6 +223,19 @@ class PH18Coefficients(CoefficientsBaseClass):
 
 
 @dataclass
+class ORPCoefficients(CoefficientsBaseClass):
+    """
+    :param b: calibration offset voltage (B)
+    :param m: calibration slope (M)
+    :param offset: calibration offset in mV
+    """
+
+    b: float
+    m: float
+    offset: float
+
+
+@dataclass
 class PARCoefficients(CoefficientsBaseClass):
     """
     :param im: immersion coefficient

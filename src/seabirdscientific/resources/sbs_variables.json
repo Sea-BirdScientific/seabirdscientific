@@ -2379,14 +2379,21 @@
   },
   {
     "aliases": [],
+    "name": "ph",
+    "units": "",
+    "title": "pH",
+    "info": ["SBE18"]
+  },
+  {
+    "aliases": [],
     "name": "pHVolt",
     "units": "",
     "title": "pH",
-    "info": ["Raw"]
+    "info": ["Raw", "SBE18"]
   },
   {
-    "aliases": ["ph", "phInt"],
-    "name": null,
+    "aliases": [],
+    "name": "phInt",
     "units": "",
     "title": "pH Internal",
     "info": []
