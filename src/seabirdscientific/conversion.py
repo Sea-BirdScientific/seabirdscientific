@@ -222,34 +222,24 @@ def convert_pressure(
 def convert_pressure_temperature_digiquartz(
     compensation_voltage: np.ndarray,
     coefs: cc.PressureDigiquartzCoefficients,
-    sample_interval: float,
     units: Literal["C", "F"] = "C",
 ):
     """Converts digiquartz pressure temperature compensation voltage to temperature.
 
     compensation_voltage is expected to be raw data from an instrument
-    in A/D counts or volts. The compensation voltage is averaged over 30 seconds
-    and then converted to temperature using the digiquartz calibration coefficients.
+    in A/D counts or volts, and is converted to temperature using the digiquartz
+    calibration coefficients. No averaging is applied.
 
     :param compensation_voltage: pressure temperature compensation
         voltage, in counts or volts depending on the instrument
     :param coefs: calibration coefficients for the digiquartz pressure sensor
-    :param sample_interval: sample rate of the data, in seconds
     :param units: returned unit type:
         - C: temperature in Celsius (default)
         - F: temperature in Fahrenheit
 
     :return: temperature value in Celsius or Fahrenheit according to units parameter
     """
-
-    # Modification function to convert raw compensation voltage to temperature voltage
-    def modification_function(x):
-        return x * coefs.ad590m + coefs.ad590b
-
-    # Average temperature compensation over 30 seconds
-    temp_c = _compute_rolling_average(
-        compensation_voltage, 30, sample_interval, modification_function
-    )
+    temp_c = compensation_voltage * coefs.ad590m + coefs.ad590b
 
     if units == "F":
         return temp_c * 9 / 5 + 32
@@ -279,8 +269,13 @@ def convert_pressure_digiquartz(
     :return: pressure val in dbar, psig, or psia according to units
     """
 
+    # Average temperature compensation over 30 seconds
+    averaged_compensation_voltage = _compute_rolling_average(
+        compensation_voltage, 30, sample_interval
+    )
+
     # using a short name to make the equations a little easier to read
-    v = convert_pressure_temperature_digiquartz(compensation_voltage, coefs, sample_interval, "C")
+    v = convert_pressure_temperature_digiquartz(averaged_compensation_voltage, coefs, "C")
 
     # calculate pressure
     t = 1 / pressure_count * 1e6  # convert to period in usec
@@ -966,6 +961,21 @@ def convert_sbe18_ph(
         1.98416e-4 * (temperature + const.KELVIN_OFFSET_0C) * coefs.slope
     )
     return ph
+
+
+def convert_sbe27_orp(
+    raw_orp: np.ndarray,
+    coefs: cc.ORPCoefficients,
+):
+    """Converts a raw voltage value for oxidation reduction potential.
+
+    :param raw_orp: raw output voltage from ORP sensor
+    :param coefs: calibration coefficients (b, m, offset) for the ORP sensor
+
+    :return: converted ORP in mV
+    """
+    orp = coefs.m * (raw_orp - coefs.b) * 1000 + coefs.offset
+    return orp
 
 
 def convert_par_logarithmic(

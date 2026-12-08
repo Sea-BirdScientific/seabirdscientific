@@ -819,6 +819,17 @@ class TestConvertpH:
         assert np.allclose(expected, result, rtol=0, atol=1e-3)
 
 
+class TestConvertORP:
+    def test_convert_sbe27_orp(self, request):
+        # source: 19plusV2_01906657-seasoft-convert.cnv
+        raw_volts = np.array([1.9478, 1.9480, 1.9483])
+        expected = np.array([273.3995, 273.3238, 273.1344])
+        result = dc.convert_sbe27_orp(raw_volts, tc.orp_coefs)
+        request.node.return_value = result.tolist()
+        # raw volts are rounded to 4 decimals (±5e-5 V ≈ ±0.025 mV after scaling)
+        assert np.allclose(expected, result, rtol=0, atol=5e-2)
+
+
 class TestPARlogarithmic:
     def test_convert_par_logarithmic(self, request):
         # fmt: off

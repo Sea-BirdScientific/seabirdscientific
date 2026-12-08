@@ -197,6 +197,12 @@ ph_coefs_sn0762 = cc.PH18Coefficients(
     offset=2.5157,
 )
 
+orp_coefs = cc.ORPCoefficients(
+    b=2.498460,
+    m=-0.496507,
+    offset=0.0,
+)
+
 # cal coefficients for SN0411
 par_coefs_sn0411 = cc.PARCoefficients(
     im=1.3589,
