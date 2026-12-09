@@ -715,7 +715,9 @@ def batch_convert_hex_to_dec(
     """
     # Clean and convert your raw text lines into a NumPy string array
     # Stripping and casting to an 'S' (byte-string) type drops Python string overhead
-    cleaned_lines = [line.strip() for line in lines]
+    # Uppercase so the ASCII-to-nibble math below handles lowercase hex
+    # (e.g. the SBE911 system time appended by the computer is lowercase)
+    cleaned_lines = [line.strip().upper() for line in lines]
 
     # Find rows that are wrong hex length
     expected_len = sum(hex_length for _, _, hex_length in sensor_layout)
@@ -749,7 +751,7 @@ def batch_convert_hex_to_dec(
         # Fast vector math to convert ASCII bytes to numeric values
         is_letter = sensor_chars > 57
         values = sensor_chars - 48
-        values[is_letter] -= 7  # Adjusts 'A'-'F' or 'a'-'f' (assuming uniform casing)
+        values[is_letter] -= 7  # Adjusts 'A'-'F' (lines are uppercased above)
 
         # Generate powers of 16 multipliers for this specific hex length
         multipliers = 16 ** np.arange(hex_length - 1, -1, -1)
