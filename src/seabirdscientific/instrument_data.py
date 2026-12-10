@@ -787,8 +787,7 @@ def _apply_transforms(
             columns[key] = columns[key] / 256
 
         elif sensor_id in [SensorID.CONDUCTIVITY, SensorID.CONDUCTIVITY_FREQUENCY]:
-            if sub_model != SubModel.pHyreCAT:
-                columns[key] = columns[key] / 256
+            columns[key] = columns[key] / 256
 
         elif sensor_id == SensorID.STRAIN_GAUGE_PRESSURE_TEMPERATURE:
             if sub_model in [SubModel.SBE19Plus, SubModel.SBE16Plus]:
@@ -809,12 +808,10 @@ def _apply_transforms(
             columns[key] = columns[key] / 10000 - 10
 
         elif sensor_id == SensorID.SBE63_DISSOLVED_OXYGEN_PHASE:
-            if sub_model != SubModel.pHyreCAT:
-                columns[key] = columns[key] / 100000 - 10
+            columns[key] = columns[key] / 100000 - 10
 
         elif sensor_id == SensorID.SBE63_DISSOLVED_OXYGEN_TEMPERATURE:
-            if sub_model != SubModel.pHyreCAT:
-                columns[key] = columns[key] / 1000000 - 1
+            columns[key] = columns[key] / 1000000 - 1
 
         # -------------- Aux Voltage Sensors -----------------
         elif sensor_id in [

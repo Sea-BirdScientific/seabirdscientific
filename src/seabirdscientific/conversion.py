@@ -526,6 +526,8 @@ def convert_sbe63_oxygen(
         "raw_phase_v",
     ] = "ml/l",
     external_temperature: np.ndarray | None = None,
+    lon: float = 0.0,
+    lat: float = 0.0,
 ):
     """Returns the data after converting it to desired units.
 
@@ -545,6 +547,10 @@ def convert_sbe63_oxygen(
     :param units: the units to return the oxygen values in. Options are:
         ml/l, mg/l, umol/kg, umol/l, saturation_percent, ox_temperature_c, ox_temperature_f, raw_phase_usec, raw_phase_v. Defaults to ml/l.
     :param external_temperature: optional external temperature to use for oxygen conversion, in degrees C. Required for umol/kg and percentage saturation units. If not provided, the thermistor will be used for temperature.
+    :param lon: Longitude, used for the umol/kg density calculation,
+        defaults to 0
+    :param lat: Latitude, used for the umol/kg density calculation,
+        defaults to 0
 
     :return: converted Oxygen value, in ml/l
     """
@@ -590,7 +596,9 @@ def convert_sbe63_oxygen(
     elif units == "mg/l":
         return convert_oxygen_to_mg_per_l(oxygen)
     elif units == "umol/kg":
-        potential_density = potential_density_from_t_s_p(temperature_to_use, salinity, pressure)
+        potential_density = potential_density_from_t_s_p(
+            temperature_to_use, salinity, pressure, lon=lon, lat=lat
+        )
         return convert_oxygen_to_umol_per_kg(oxygen, potential_density)
     elif units == "umol/l":
         return convert_oxygen_to_umol_per_l(oxygen)
