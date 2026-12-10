@@ -783,7 +783,9 @@ def _apply_transforms(
 
     for sensor_id, key, hex_length in sensor_layout:
         # -------- Internal Sensors  ---------
-        if sensor_id == SensorID.TEMPERATURE_FREQUENCY and sub_model == SubModel.SBE911Plus:
+        if (  # noqa: SIM114
+            sensor_id == SensorID.TEMPERATURE_FREQUENCY and sub_model == SubModel.SBE911Plus
+        ):
             columns[key] = columns[key] / 256
 
         elif sensor_id in [SensorID.CONDUCTIVITY, SensorID.CONDUCTIVITY_FREQUENCY]:
