@@ -2382,14 +2382,14 @@
     "name": "ph",
     "units": "",
     "title": "pH",
-    "info": ["SBE18"]
+    "info": []
   },
   {
     "aliases": [],
     "name": "pHVolt",
     "units": "",
     "title": "pH",
-    "info": ["Raw", "SBE18"]
+    "info": ["Raw"]
   },
   {
     "aliases": [],
