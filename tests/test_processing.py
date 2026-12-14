@@ -161,7 +161,7 @@ class TestAlignCtd:
     #   cond0S/m + 150s
     #   prdM + 120s
     #   prdE + 0s
-    #   sal00 - 240s
+    #   sal - 240s
 
     source_data_path = test_data / "SBE37SM.cnv"
     # source_data = si.read_cnv_file(source_data_path, "seasoft)
@@ -176,17 +176,17 @@ class TestAlignCtd:
 
     def test_align_ctd_add_simple_pass(self, expected_data, source_data, request):
         # Fix last valid scan
-        expected_data["tv290C"].values[len(expected_data["tv290C"].values) - 1] = -9.99e-29
-        result = sp.align_ctd(source_data["tv290C"].values, 12, 120)
+        expected_data["t90C"].values[len(expected_data["t90C"].values) - 1] = -9.99e-29
+        result = sp.align_ctd(source_data["t90C"].values, 12, 120)
         request.node.return_value = result.tolist()
-        assert np.allclose(expected_data["tv290C"].values, result, atol=0.0001)
+        assert np.allclose(expected_data["t90C"].values, result, atol=0.0001)
 
     def test_align_ctd_add_simple_pass_2(self, expected_data, source_data, request):
         # Fix last valid scan
-        expected_data["cond0S/m"].values[len(expected_data["cond0S/m"].values) - 2] = -9.99e-29
-        result = sp.align_ctd(source_data["cond0S/m"].values, 150, 120)
+        expected_data["cSm"].values[len(expected_data["cSm"].values) - 2] = -9.99e-29
+        result = sp.align_ctd(source_data["cSm"].values, 150, 120)
         request.node.return_value = result.tolist()
-        assert np.allclose(expected_data["cond0S/m"].values, result, atol=0.0001)
+        assert np.allclose(expected_data["cSm"].values, result, atol=0.0001)
 
     def test_align_ctd_add_exact_factor(self, expected_data, source_data, request):
         result = sp.align_ctd(source_data["prdM"].values, 120, 120)
@@ -199,9 +199,9 @@ class TestAlignCtd:
         assert np.allclose(expected_data["prdE"].values, result, atol=0.0001)
 
     def test_align_ctd_subtract(self, expected_data, source_data, request):
-        result = sp.align_ctd(source_data["sal00"].values, -240, 120)
+        result = sp.align_ctd(source_data["sal"].values, -240, 120)
         request.node.return_value = result.tolist()
-        assert np.allclose(expected_data["sal00"].values, result, atol=0.0001)
+        assert np.allclose(expected_data["sal"].values, result, atol=0.0001)
 
 
 class TestCellThermalMass:
@@ -211,15 +211,15 @@ class TestCellThermalMass:
         source_data_path = test_data / "SBE37SM.cnv"
         source_data = si.read_cnv_file(source_data_path, "seasoft")
         corrected_conductivity = sp.cell_thermal_mass(
-            source_data["tv290C"].values,
-            source_data["cond0S/m"].values,
+            source_data["t90C"].values,
+            source_data["cSm"].values,
             0.03,
             7.0,
             120.0,
         )
         request.node.return_value = corrected_conductivity.tolist()
         assert np.allclose(
-            expected_data["cond0S/m"].values,
+            expected_data["cSm"].values,
             corrected_conductivity,
             atol=0.000001,
         )
@@ -434,7 +434,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "CAST0002_mod_filt.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="fixed",
@@ -485,7 +485,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "CAST0002_mod_filt.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="fixed",
@@ -510,7 +510,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "CAST0002_mod_filt.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="fixed",
@@ -536,7 +536,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "CAST0002_mod_filt.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="fixed",
@@ -564,7 +564,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "CAST0002_mod_filt.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="percent",
@@ -590,7 +590,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "CAST0002_mod_filt.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="percent",
@@ -616,7 +616,7 @@ class TestLoopEdit:
         data = si.read_cnv_file(test_data / "fake_cast.cnv", "seasoft")
 
         result_flags = sp.loop_edit(
-            measurand=data["prSM"].values,
+            measurand=data["prdM"].values,
             flag=data["flag"].values,
             sample_interval=data.attrs["sample_interval"],
             min_velocity_type="percent",
@@ -948,10 +948,10 @@ class TestWildEdit:
         expected_dataset = si.read_cnv_file(
             test_data / "19plus_V2_CTD-processing_example_wild_edit.cnv", "seasoft"
         )
-        expected_conductivity = expected_dataset["c0S/m"].values
+        expected_conductivity = expected_dataset["cSm"].values
 
         dataset = si.read_cnv_file(test_data / "19plus_V2_CTD-processing_example.cnv", "seasoft")
-        conductivity = dataset["c0S/m"].values
+        conductivity = dataset["cSm"].values
         flags = dataset["flag"].values
 
         wild_edit_output = sp.wild_edit(conductivity, flags, 2, 20, 100, 0, False)

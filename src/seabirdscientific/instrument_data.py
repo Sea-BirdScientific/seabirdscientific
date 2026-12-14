@@ -15,6 +15,7 @@ import pandas as pd
 import xarray as xr
 
 from seabirdscientific.constants import COUNTS_TO_VOLTS, SECONDS_BETWEEN_EPOCH_AND_2000
+from seabirdscientific.interpret_sbs_variable import interpret_sbs_variable
 
 logger = getLogger(__name__)
 
@@ -345,8 +346,9 @@ def not_in_use_to_hex_length(sub_model: SubModel, index: int) -> int:
 
 def _read_seasoft_cnv_file(filepath: Path | str) -> xr.Dataset:
     """Import the data from a .cnv file and put it into an xarray
-    Dataset. Duplicate varioable names will have a number appended. For
-    example, the second "depSM" becomes "depSM_1".
+    Dataset. Names are converted to SBS variable names, for example
+    "t090C" becomes "t90C". Duplicate variable names will have a number
+    appended. For example, the second "depSM" becomes "depSM_1".
 
     :param filepath: the path to the .cnv file to be imported
 
@@ -372,6 +374,9 @@ def _read_seasoft_cnv_file(filepath: Path | str) -> xr.Dataset:
                 # scan is already added to each data array
                 if name == "scan":
                     name = "scan_count"
+
+                # look up the alias to get the sanitized SBS variable name
+                name = interpret_sbs_variable(name)["name"]
 
                 left_bracket = line.find(" [")
                 if left_bracket > 0:
@@ -522,7 +527,8 @@ def _read_fathom_cnv_file(filepath: Path | str) -> xr.Dataset:
         data = list(zip(*rows))
 
         for n, column in enumerate(columns):
-            name = column.attrib["ID"]
+            # look up the alias to get the sanitized SBS variable name
+            name = interpret_sbs_variable(column.attrib["ID"])["name"]
             attrs = {
                 "sbs_name": name,
                 "long_name": column.find("Name").text,

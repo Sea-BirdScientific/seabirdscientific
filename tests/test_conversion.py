@@ -11,6 +11,7 @@ import seabirdscientific.constants as const
 import seabirdscientific.conversion as dc
 import seabirdscientific.eos80_conversion as eos80dc
 import seabirdscientific.instrument_data as si
+from seabirdscientific.interpret_sbs_variable import interpret_sbs_variable as sbs
 import test_coefficients as tc
 
 test_data = Path("./tests/resources/test-data")
@@ -310,24 +311,25 @@ class TestDeriveDensity:
 
     @pytest.fixture
     def data(self):
-        return pd.read_csv(self.data_path)
+        data = pd.read_csv(self.data_path)
+        return data.rename(columns=lambda column: sbs(column)["name"])
 
     @pytest.mark.parametrize(
         "reference_pressure, expected_column",
         [
-            (0.0, "gsw_sigma0A0"),
-            (1000.0, "gsw_sigma1A0"),
-            (2000.0, "gsw_sigma2A0"),
-            (3000.0, "gsw_sigma3A0"),
-            (4000.0, "gsw_sigma4A0"),
+            (0.0, "gswsigma0"),
+            (1000.0, "gswsigma1"),
+            (2000.0, "gswsigma2"),
+            (3000.0, "gswsigma3"),
+            (4000.0, "gswsigma4"),
         ],
     )
     def test_derive_potential_density_from_t_s_p_pass(
         self, data, request, reference_pressure, expected_column
     ):
-        temperature = data["t090C"].values
-        salinity = data["sal00"].values
-        pressure = data["prM"].values
+        temperature = data["t90C"].values
+        salinity = data["sal"].values
+        pressure = data["pM"].values
         expected = data[expected_column].values
         result = dc.potential_density_from_t_s_p(
             temperature,
@@ -340,10 +342,10 @@ class TestDeriveDensity:
         assert np.allclose(result, expected, atol=0.1)
 
     def test_derive_density_from_t_s_p_pass(self, data, request):
-        temperature = data["t090C"].values
-        salinity = data["sal00"].values
-        pressure = data["prM"].values
-        expected = data["gsw_densityA0"].values
+        temperature = data["t90C"].values
+        salinity = data["sal"].values
+        pressure = data["pM"].values
+        expected = data["gswdensity"].values
         result = dc.density_from_t_s_p(temperature, salinity, pressure)
 
         request.node.return_value = result.tolist()
@@ -352,19 +354,19 @@ class TestDeriveDensity:
     @pytest.mark.parametrize(
         "reference_pressure, expected_column",
         [
-            (0.0, "gsw_sigma0A0"),
-            (1000.0, "gsw_sigma1A0"),
-            (2000.0, "gsw_sigma2A0"),
-            (3000.0, "gsw_sigma3A0"),
-            (4000.0, "gsw_sigma4A0"),
+            (0.0, "gswsigma0"),
+            (1000.0, "gswsigma1"),
+            (2000.0, "gswsigma2"),
+            (3000.0, "gswsigma3"),
+            (4000.0, "gswsigma4"),
         ],
     )
     def test_derive_potential_density_from_t_c_p_pass(
         self, data, request, reference_pressure, expected_column
     ):
-        temperature = data["t090C"].values
-        conductivity = data["c0S/m"].values * 10.0
-        pressure = data["prM"].values
+        temperature = data["t90C"].values
+        conductivity = data["cSm"].values * 10.0
+        pressure = data["pM"].values
         expected = data[expected_column].values
         result = dc.potential_density_from_t_c_p(
             temperature,
@@ -376,10 +378,10 @@ class TestDeriveDensity:
         assert np.allclose(result, expected, atol=0.1)
 
     def test_derive_density_from_t_c_p_pass(self, data, request):
-        temperature = data["t090C"].values
-        conductivity = data["c0S/m"].values * 10.0
-        pressure = data["prM"].values
-        expected = data["gsw_densityA0"].values
+        temperature = data["t90C"].values
+        conductivity = data["cSm"].values * 10.0
+        pressure = data["pM"].values
+        expected = data["gswdensity"].values
         result = dc.density_from_t_c_p(temperature, conductivity, pressure)
 
         request.node.return_value = result.tolist()
@@ -421,10 +423,10 @@ class TestDeriveSoundVelocity:
 
     def test_derive_sound_velocity_c(self, source_data):
         temp_ipts68 = dc.convert_temperature_units(
-            source_data["tv290C"].values, "IPTS68", "C", "IPTS68", "C"
+            source_data["t90C"].values, "IPTS68", "C", "IPTS68", "C"
         )
         result = eos80dc.derive_sound_velocity(
-            source_data["sal00"].values, temp_ipts68, source_data["prdM"].values, "c"
+            source_data["sal"].values, temp_ipts68, source_data["prdM"].values, "c"
         )
         expected = source_data["svCM"].values
 
@@ -432,10 +434,10 @@ class TestDeriveSoundVelocity:
 
     def test_derive_sound_velocity_d(self, source_data):
         temp_ipts68 = dc.convert_temperature_units(
-            source_data["tv290C"].values, "IPTS68", "C", "IPTS68", "C"
+            source_data["t90C"].values, "IPTS68", "C", "IPTS68", "C"
         )
         result = eos80dc.derive_sound_velocity(
-            source_data["sal00"].values, temp_ipts68, source_data["prdM"].values, "d"
+            source_data["sal"].values, temp_ipts68, source_data["prdM"].values, "d"
         )
         expected = source_data["svDM"].values
 
@@ -443,10 +445,10 @@ class TestDeriveSoundVelocity:
 
     def test_derive_sound_velocity_w(self, source_data):
         temp_ipts68 = dc.convert_temperature_units(
-            source_data["tv290C"].values, "IPTS68", "C", "IPTS68", "C"
+            source_data["t90C"].values, "IPTS68", "C", "IPTS68", "C"
         )
         result = eos80dc.derive_sound_velocity(
-            source_data["sal00"].values, temp_ipts68, source_data["prdM"].values, "w"
+            source_data["sal"].values, temp_ipts68, source_data["prdM"].values, "w"
         )
         expected = source_data["svWM"].values
 
@@ -660,12 +662,12 @@ class TestConvertSBE43Oxygen:
         assert np.allclose(expected, result, rtol=0, atol=1e-2)
 
     def test_convert_to_dov_dt(self, request, source_data):
-        expected = source_data["sbox1dV/dT"].values
+        expected = source_data["sbox1dV_dT"].values
         result = dc.convert_sbe43_oxygen(
-            source_data["sbeox0V"].values,
-            source_data["tv290C"].values,
+            source_data["sbeoxV"].values,
+            source_data["t90C"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_43_coefs_sn1686,
             False,
             False,
@@ -679,12 +681,12 @@ class TestConvertSBE43Oxygen:
         assert np.allclose(expected, result, rtol=0, atol=1e-5)
 
     def test_convert_to_pct_saturation(self, request, source_data):
-        expected = source_data["sbeox0PS"].values
+        expected = source_data["sbeoxPS"].values
         result = dc.convert_sbe43_oxygen(
-            source_data["sbeox0V"].values,
-            source_data["tv290C"].values,
+            source_data["sbeoxV"].values,
+            source_data["t90C"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_43_coefs_sn1686,
             False,
             False,
@@ -726,22 +728,22 @@ class TestConvertSBE43Oxygen:
         ],
     )
     def test_convert_oxygen_units_all_combinations(self, source_data, from_units, to_units):
-        temperature = source_data["tv290C"].values
+        temperature = source_data["t90C"].values
         pressure = source_data["prdM"].values
-        salinity = source_data["sal00"].values
+        salinity = source_data["sal"].values
 
-        oxygen_ml_per_l = source_data["sbeox0ML/L"].values
-        oxygen_mg_per_l = source_data["sbeox0Mg/L"].values
-        oxygen_umol_per_l = source_data["sbeox0Mm/L"].values
-        oxygen_umol_per_kg = source_data["sbox0Mm/Kg"].values
-        oxygen_saturation_percent = source_data["sbeox0PS"].values
+        oxygen_ml_per_l = source_data["sbeoxMLL"].values
+        oxygen_mg_per_l = source_data["sbeoxMgL"].values
+        oxygen_umol_per_l = source_data["sbeoxumL"].values
+        oxygen_umol_per_kg = source_data["sbox0Mm_Kg"].values
+        oxygen_saturation_percent = source_data["sbeoxPS"].values
 
         # Convert to oxygen_in units from source data, otherwise we start from rounded data and lose precision in the conversions.
         oxygen_in = dc.convert_sbe43_oxygen(
-            source_data["sbeox0V"].values,
-            source_data["tv290C"].values,
+            source_data["sbeoxV"].values,
+            source_data["t90C"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_43_coefs_sn1686,
             False,
             False,
@@ -853,8 +855,8 @@ class TestPARlogarithmic:
 #         return pd.read_csv(self.data_path)
 
 #     def test_contour_from_t_s_p_pass(self, data, request):
-#         temperature = self.data['t090C'].values
-#         salinity = self.data['sal00'].values
+#         temperature = self.data['t90C'].values
+#         salinity = self.data['sal'].values
 #         pressure = self.data['prM'].values
 #         contour_data = c.contour_from_t_s_p(
 #             temperature, salinity, pressure
@@ -1141,12 +1143,12 @@ class TestConvertSBE63Oxygen:
         assert np.allclose(expected, result, rtol=0, atol=1e-3)
 
     def test_convert_sbe63_oxygen_ml_per_l(self, request, source_data):
-        expected = source_data["sbeopoxML/L"].values
+        expected = source_data["sbeopoxMLL"].values
         result = dc.convert_sbe63_oxygen(
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "ml/l",
@@ -1155,12 +1157,12 @@ class TestConvertSBE63Oxygen:
         assert np.allclose(expected, result, rtol=0, atol=1e-3)
 
     def test_convert_sbe63_oxygen_mg_per_l(self, request, source_data):
-        expected = source_data["sbeopoxMg/L"].values
+        expected = source_data["sbeopoxMgL"].values
         result = dc.convert_sbe63_oxygen(
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "mg/l",
@@ -1174,37 +1176,37 @@ class TestConvertSBE63Oxygen:
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "saturation_percent",
-            source_data["tv290C"].values,
+            source_data["t90C"].values,
         )
         request.node.return_value = result.tolist()
         assert np.allclose(expected, result, rtol=0, atol=1e-2)
 
     def test_convert_sbe63_oxygen_umol_per_kg(self, request, source_data):
-        expected = source_data["sbeopoxMm/Kg"].values
+        expected = source_data["sbeopoxumKg"].values
         result = dc.convert_sbe63_oxygen(
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "umol/kg",
-            source_data["tv290C"].values,
+            source_data["t90C"].values,
         )
         request.node.return_value = result.tolist()
         assert np.allclose(expected, result, rtol=0, atol=1e-2)
 
     def test_convert_sbe63_oxygen_umol_per_l(self, request, source_data):
-        expected = source_data["sbeopoxMm/L"].values
+        expected = source_data["sbeopoxumL"].values
         result = dc.convert_sbe63_oxygen(
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "umol/l",
@@ -1218,7 +1220,7 @@ class TestConvertSBE63Oxygen:
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "raw_phase_usec",
@@ -1232,7 +1234,7 @@ class TestConvertSBE63Oxygen:
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "raw_phase_v",
@@ -1246,7 +1248,7 @@ class TestConvertSBE63Oxygen:
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "ox_temperature_c",
@@ -1260,7 +1262,7 @@ class TestConvertSBE63Oxygen:
             source_data["sbeoxpd"].values,
             source_data["sbeoxtv"].values,
             source_data["prdM"].values,
-            source_data["sal00"].values,
+            source_data["sal"].values,
             tc.oxygen_63_coefs_sn11459,
             "volts",
             "ox_temperature_f",
@@ -1270,10 +1272,10 @@ class TestConvertSBE63Oxygen:
 
     def test_oxygen_saturation_percent_gg(self, request, source_data):
         result = dc.derive_oxygen_saturation_gg(
-            source_data["tv290C"].values, source_data["sal00"].values
+            source_data["t90C"].values, source_data["sal"].values
         )
         request.node.return_value = result.tolist()
-        assert np.allclose(result, source_data["oxsolML/L"].values, rtol=0, atol=1e-4)
+        assert np.allclose(result, source_data["oxsolMLL"].values, rtol=0, atol=1e-4)
 
 
 class TestSPAR:
@@ -1400,13 +1402,13 @@ class TestDeriveDescentRateAcceleration:
 
     def test_derive_descent_rate_meters(self, source_data):
         descent_rate_m = dc.derive_descent_rate(source_data["depSM"].values, 2, 0.25)
-        assert np.allclose(descent_rate_m, source_data["dz/dtM"].values, rtol=0, atol=1e-2)
+        assert np.allclose(descent_rate_m, source_data["dzdtM"].values, rtol=0, atol=1e-2)
 
     def test_derive_descent_rate_feet(self, source_data):
         descent_rate_f = dc.derive_descent_rate(source_data["depSF"].values, 2, 0.25)
         # TODO: SBE data processing is imprecise and returns a value that is slightly different than the expected value. The atol is set to 1e-1 to account for this.
         expected_dzdtF = (
-            source_data["dz/dtF"].values * 3.28084
+            source_data["dzdtF"].values * 3.28084
         )  # TODO: for some reason the dz/dtF returns meters/s too in SBE Data Proc
         assert np.allclose(descent_rate_f, expected_dzdtF, rtol=0, atol=1e-1)
 
@@ -1429,15 +1431,15 @@ class TestDeriveOxygenSaturation:
 
     def test_derive_oxygen_saturation_gg(self, source_data):
         ox_sat_gg = dc.derive_oxygen_saturation_gg(
-            source_data["tv290C"].values, source_data["sal00"].values
+            source_data["t90C"].values, source_data["sal"].values
         )
-        assert np.allclose(ox_sat_gg, source_data["oxsolML/L"].values, rtol=0, atol=1e-3)
+        assert np.allclose(ox_sat_gg, source_data["oxsolMLL"].values, rtol=0, atol=1e-3)
 
     def test_derive_oxygen_saturation_w(self, source_data):
         ox_sat_gg = dc.derive_oxygen_saturation_w(
-            source_data["tv290C"].values, source_data["sal00"].values
+            source_data["t90C"].values, source_data["sal"].values
         )
-        assert np.allclose(ox_sat_gg, source_data["oxsatML/L"].values, rtol=0, atol=1e-3)
+        assert np.allclose(ox_sat_gg, source_data["oxsatMLL"].values, rtol=0, atol=1e-3)
 
 
 class TestCstar:
@@ -1469,7 +1471,7 @@ class TestDeriveThermostericAnomaly:
 
     def test_derive_tsa(self, source_data):
         tsa = eos80dc.derive_thermosteric_anomaly(
-            source_data["sal00"].values, source_data["tv290C"].values
+            source_data["sal"].values, source_data["t90C"].values
         )
         assert np.allclose(tsa, source_data["tsa"].values, rtol=0, atol=1e-2)
 
@@ -1484,7 +1486,7 @@ class TestDeriveSpecificConductance:
     def test_derive_sc(self, source_data):
         # TODO: no explanation for why this is so off?
         tsa = eos80dc.derive_specific_conductance(
-            source_data["tv290C"].values, source_data["c0S/m"].values, to_units="uS/cm"
+            source_data["t90C"].values, source_data["cSm"].values, to_units="uS/cm"
         )
 
         # These use large numbers, use rtol=1e-2 to allow for small relative differences
@@ -1500,14 +1502,14 @@ class TestDerivePotentialTemperatureAnomaly:
 
     def test_derive_pta(self, source_data):
         pta = eos80dc.derive_potential_temperature_anomaly(
-            source_data["sal00"].values,
-            source_data["tv290C"].values,
+            source_data["sal"].values,
+            source_data["t90C"].values,
             source_data["prdM"].values,
             a0=1,
             a1=2,
         )
 
-        assert np.allclose(pta, source_data["pta090C"].values, rtol=0, atol=1e-3)
+        assert np.allclose(pta, source_data["pta90C"].values, rtol=0, atol=1e-3)
 
     @pytest.mark.parametrize(
         "to_standard, to_units",
@@ -1516,9 +1518,9 @@ class TestDerivePotentialTemperatureAnomaly:
     def test_derive_pta_units(self, source_data, to_standard, to_units):
         # SeaSoft converts potential temperature to the output units, then
         # subtracts a0 + a1 * salinity without converting a0 or a1
-        salinity = source_data["sal00"].values
+        salinity = source_data["sal"].values
         reference = 1 + 2 * salinity
-        po_temp_90_c = source_data["pta090C"].values + reference
+        po_temp_90_c = source_data["pta90C"].values + reference
         expected = (
             dc.convert_temperature_units(po_temp_90_c, "ITS90", "C", to_standard, to_units)
             - reference
@@ -1526,7 +1528,7 @@ class TestDerivePotentialTemperatureAnomaly:
 
         pta = eos80dc.derive_potential_temperature_anomaly(
             salinity,
-            source_data["tv290C"].values,
+            source_data["t90C"].values,
             source_data["prdM"].values,
             a0=1,
             a1=2,
