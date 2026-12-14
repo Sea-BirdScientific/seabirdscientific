@@ -20,22 +20,22 @@ class TestReadCnvFile:
         dataset = si.read_cnv_file(file_path, "seasoft")
 
         expected_variables = {
-            "tv290C",
-            "cond0S/m",
+            "t90C",
+            "cSm",
             "prdM",
             "prdE",
             "depSM",
             "depSF",
-            "sal00",
+            "sal",
             "flag",
         }
         assert expected_variables == set(dataset.data_vars)
         assert dataset.attrs["sample_interval"] == 120
-        assert dataset["tv290C"].name == "tv290C"
-        assert dataset["tv290C"].attrs["long_name"] == "Temperature"
-        assert dataset["tv290C"].attrs["units"] == "ITS-90, deg C"
-        assert dataset["tv290C"][0] == 20.8989
-        assert dataset["tv290C"][-1] == -45.7713
+        assert dataset["t90C"].name == "t90C"
+        assert dataset["t90C"].attrs["long_name"] == "Temperature"
+        assert dataset["t90C"].attrs["units"] == "ITS-90, deg C"
+        assert dataset["t90C"][0] == 20.8989
+        assert dataset["t90C"][-1] == -45.7713
 
     def test_duplicate_labels_seasoft(self):
         """
@@ -47,20 +47,20 @@ class TestReadCnvFile:
 
         expected_variables = {
             "prDM",
-            "t090C",
-            "c0S/m",
+            "t90C",
+            "cSm",
             "scan_count",
             "depSM",
             "timeS",
             "cpar",
             "spar",
-            "turbWETntu0",
-            "flECO-AFL",
+            "turbWETntu",
+            "flECOAFL",
             "par",
-            "t190C",
-            "c1S/m",
+            "t90C_1",
+            "cSm_1",
             "depSM_1",  # this duplicate "depSM" was a problem, increments to "depSM_1"
-            "sal00",
+            "sal",
             "nbin",
             "flag",
         }
@@ -123,26 +123,26 @@ class TestReadCnvFile:
         filepath = test_data / "SBE19plus_01906398_2019_07_15_0033.cnv"
         dataset = si.read_cnv_file(filepath)
         expected_variables = {
-            "c0S/m",
+            "cSm",
             "prdM",
-            "sbeox0ML/L",
+            "sbeoxMLL",
             "flag",
-            "conservativeTemperature",
-            "absoluteSalinity",
-            "potentialDensity",
-            "t090C",
-            "sbeox0V",
+            "gswct",
+            "gswsa",
+            "sgth",
+            "t90C",
+            "sbeoxV",
             "pH",
             "timeS",
         }
 
         assert dataset.attrs.get("sample_interval") == 0.25
         assert set(dataset.data_vars) == expected_variables
-        assert dataset["c0S/m"].attrs.get("sbs_name") == "c0S/m"
-        assert dataset["c0S/m"].attrs.get("long_name") == "Conductivity"
-        assert dataset["c0S/m"].attrs.get("units") == "S/m"
-        assert dataset["c0S/m"][0] == 0.0896673177452
-        assert dataset["c0S/m"][-1] == 1.1574933709080
+        assert dataset["cSm"].attrs.get("sbs_name") == "cSm"
+        assert dataset["cSm"].attrs.get("long_name") == "Conductivity"
+        assert dataset["cSm"].attrs.get("units") == "S/m"
+        assert dataset["cSm"][0] == 0.0896673177452
+        assert dataset["cSm"][-1] == 1.1574933709080
 
 
 class TestReadHex37smpOdo:
