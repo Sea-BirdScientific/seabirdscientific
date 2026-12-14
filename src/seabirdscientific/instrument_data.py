@@ -337,9 +337,11 @@ def sensor_id_to_hex_length(sensorID: SensorID, sub_model: SubModel):
 def not_in_use_to_hex_length(sub_model: SubModel, index: int) -> int:
     """Hex length for SensorID.NOT_IN_USE, which depends on its zero-based position
     within the enabled sensor IDs."""
-    if index <= 4:
-        return HEX_LEN_FREQUENCY
     if sub_model == SubModel.SBE911Plus:
+        if index <= 4:
+            # secondary temperature and conductivity
+            return HEX_LEN_FREQUENCY
+        # aux voltage sensors
         return HEX_LEN_SBE911_VOLTAGE
     return HEX_LEN_VOLTAGE
 

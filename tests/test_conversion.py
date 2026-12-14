@@ -11,8 +11,8 @@ import seabirdscientific.constants as const
 import seabirdscientific.conversion as dc
 import seabirdscientific.eos80_conversion as eos80dc
 import seabirdscientific.instrument_data as si
-from seabirdscientific.interpret_sbs_variable import interpret_sbs_variable as sbs
 import test_coefficients as tc
+from seabirdscientific.interpret_sbs_variable import interpret_sbs_variable as sbs
 
 test_data = Path("./tests/resources/test-data")
 
