@@ -8,6 +8,8 @@ from dataclasses import dataclass
 import gsw
 import numpy as np
 
+from seabirdscientific.constants import FLAG_VALUE
+
 # [g/kg] absolute salinity grid spacing and margin beyond the data
 SALINITY_GRID_STEP = 0.1
 SALINITY_GRID_PADDING = 1.0
@@ -54,6 +56,12 @@ def _grid_vector(
     return start + step * np.arange(count)
 
 
+def _unflagged_mask(values: np.ndarray, flags: np.ndarray, flag_value: float) -> np.ndarray:
+    if np.shape(flags) != np.shape(values):
+        raise ValueError("flags must have the same shape as the sample data")
+    return np.asarray(flags) != flag_value
+
+
 def contour_from_t_s_p(
     temperature: np.ndarray,
     salinity: np.ndarray,
@@ -65,6 +73,9 @@ def contour_from_t_s_p(
     temperature_C: np.ndarray = None,
     salinity_PSU: np.ndarray = None,
     pressure_dbar: np.ndarray = None,
+    *,
+    flags: np.ndarray | None = None,
+    flag_value: float = FLAG_VALUE,
 ) -> ContourData:
     """Converts temperature (T), salinity (S), and pressure (P) to
     conservative temperature (CT), absolute salinity (SA), and potential
@@ -78,6 +89,9 @@ def contour_from_t_s_p(
         Defaults to 0
     :param lat: Used to determine absolute salinity (SA). Defaults to 0
     :param lon: Used to determine absolute salinity (SA). Defaults to 0
+    :param flags: Optional flag array matching salinity. Each flag masks temperature,
+        salinity, and pressure for that sample before conversion.
+    :param flag_value: Value marking a bad sample in flags. Defaults to FLAG_VALUE.
 
     :return: dataclass with xyz data for creating a TS plot
     """
@@ -94,11 +108,14 @@ def contour_from_t_s_p(
         warnings.warn("Deprecated, use pressure", DeprecationWarning)
         pressure = pressure_dbar
 
-    # Mark data as nan where salinity < min_salinity
-    salinity_mask = salinity > min_salinity
-    temperature = np.where(salinity_mask, temperature, np.nan)
-    salinity = np.where(salinity_mask, salinity, np.nan)
-    pressure = np.where(salinity_mask, pressure, np.nan)
+    valid = salinity > min_salinity
+    if flags is not None:
+        valid = valid & _unflagged_mask(salinity, flags, flag_value)
+    if not np.any(valid):
+        raise ValueError("No samples remain after flag and salinity filtering")
+    temperature = np.where(valid, temperature, np.nan)
+    salinity = np.where(valid, salinity, np.nan)
+    pressure = np.where(valid, pressure, np.nan)
 
     # Compute TEOS-10 quantities: SA, CT, potential_density
     absolute_salinity = gsw.SA_from_SP(salinity, pressure, lon, lat)
@@ -148,6 +165,9 @@ def contour_from_t_c_p(
     temperature_C: np.ndarray = None,
     conductivity_mScm: np.ndarray = None,
     pressure_dbar: np.ndarray = None,
+    *,
+    flags: np.ndarray | None = None,
+    flag_value: float = FLAG_VALUE,
 ) -> ContourData:
     """Converts conductivity (C) to salinity (S) then calls
     derive_ct_sa_pd_from_t_s_p to derive conservative temperature (CT),
@@ -160,6 +180,9 @@ def contour_from_t_c_p(
         Defaults to 0
     :param lat: Used to determine absolute salinity (SA). Defaults to 0
     :param lon: Used to determine absolute salinity (SA). Defaults to 0
+    :param flags: Optional flag array matching conductivity. Each flag masks temperature,
+        conductivity, and pressure for that sample before conversion.
+    :param flag_value: Value marking a bad sample in flags. Defaults to FLAG_VALUE.
 
     :return: dataclass with xyz data for creating a TS plot
     """
@@ -176,6 +199,11 @@ def contour_from_t_c_p(
         warnings.warn("Deprecated, use pressure", DeprecationWarning)
         pressure = pressure_dbar
 
+    if flags is not None:
+        valid = _unflagged_mask(conductivity, flags, flag_value)
+        temperature = np.where(valid, temperature, np.nan)
+        conductivity = np.where(valid, conductivity, np.nan)
+        pressure = np.where(valid, pressure, np.nan)
     salinity = gsw.SP_from_C(conductivity, temperature, pressure)
     return contour_from_t_s_p(
         temperature, salinity, pressure, min_salinity, lat, lon, reference_pressure
