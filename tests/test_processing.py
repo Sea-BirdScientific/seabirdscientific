@@ -1249,6 +1249,50 @@ class TestTrim:
         assert list(result.index) == [0, 1, 2]
         assert list(data["prdM"]) == [0.0, 1.0, 5.0, 3.0, 2.0, 8.0]
 
+    def test_trim_by_iso_date_time(self):
+        data = pd.DataFrame(
+            {
+                "timeIiso": [
+                    "2024-01-02T03:04:00",
+                    "2024-01-02T03:04:01",
+                    "2024-01-02T03:04:02",
+                    "2024-01-02T03:04:03",
+                    "2024-01-02T03:04:04",
+                ],
+                "prdM": [0.0, 1.0, 2.0, 3.0, 4.0],
+            }
+        )
+
+        result = sp.trim(data, "timeIiso", "2024-01-02T03:04:01", "2024-01-02T03:04:03")
+
+        assert list(result["prdM"]) == [1.0, 2.0, 3.0]
+        assert list(result.index) == [0, 1, 2]
+        assert len(data) == 5
+
+    def test_trim_by_iso_date_time_drops_unparseable(self):
+        data = pd.DataFrame(
+            {
+                "timeSiso": ["2024-01-02T03:04:00", "", "2024-01-02T03:04:02"],
+                "prdM": [0.0, 1.0, 2.0],
+            }
+        )
+
+        result = sp.trim(data, "timeSiso", "2024-01-01T00:00:00", "2024-01-03T00:00:00")
+
+        assert list(result["prdM"]) == [0.0, 2.0]
+
+    def test_trim_by_datetime64(self):
+        data = pd.DataFrame(
+            {
+                "time": pd.date_range("2024-01-02T03:04:00", periods=5, freq="s"),
+                "prdM": [0.0, 1.0, 2.0, 3.0, 4.0],
+            }
+        )
+
+        result = sp.trim(data, "time", "2024-01-02T03:04:02", pd.Timestamp("2024-01-02T03:04:04"))
+
+        assert list(result["prdM"]) == [2.0, 3.0, 4.0]
+
 
 class TestSplit:
     @pytest.mark.parametrize(
