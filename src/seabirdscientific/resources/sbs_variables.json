@@ -1,2761 +1,2838 @@
 [
-	{
-		"aliases": [],
-		"name": "tFreq",
-		"units": "",
-		"title": "Temperature",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["t090C", "t090Cm", "t4990C", "tnc90C", "tv290C", "t190C", "tnc290C", "t090C_1"],
-		"name": "t90C",
-		"units": "deg C",
-		"title": "Temperature",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["t090F", "t4990F", "tnc90F", "tv290F", "t190F", "tnc290F", "t090F_1"],
-		"name": "t90F",
-		"units": "deg F",
-		"title": "Temperature",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["t068C", "t4968C", "tnc68C", "tv268C", "tnc268C", "t068C_1", "t168C"],
-		"name": "t68C",
-		"units": "deg C",
-		"title": "Temperature",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["t068F", "t4968F", "tnc68F", "tv268F", "tnc268F", "t068F_1", "t168F"],
-		"name": "t68F",
-		"units": "deg F",
-		"title": "Temperature",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["t090"],
-		"name": "t90",
-		"units": "deg C",
-		"title": "Temperature",
-		"info": ["SBE49"]
-	},
-	{
-		"aliases": ["t3890C", "t38_90C"],
-		"name": "t03890C",
-		"units": "deg C",
-		"title": "Temperature",
-		"info": ["Reference", "ITS-90"]
-	},
-	{
-		"aliases": ["t3890F", "t38_90F"],
-		"name": "t03890F",
-		"units": "deg F",
-		"title": "Temperature",
-		"info": ["Reference", "ITS-90"]
-	},
-	{
-		"aliases": ["t3868C", "t38_68C"],
-		"name": "t03868C",
-		"units": "deg C",
-		"title": "Temperature-Reference",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["t3868F", "t38_68F"],
-		"name": "t03868F",
-		"units": "deg F",
-		"title": "Temperature-Reference",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["t3890C1"],
-		"name": "t13890C",
-		"units": "deg C",
-		"title": "Temperature-Secondary-Sensor",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["t3890F1"],
-		"name": "t13890F",
-		"units": "deg F",
-		"title": "Temperature-Secondary-Sensor",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["t3868C1"],
-		"name": "t13868C",
-		"units": "deg C",
-		"title": "Temperature-Secondary-Sensor",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["t3868F1"],
-		"name": "t13868F",
-		"units": "deg F",
-		"title": "Temperature-Secondary-Sensor",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["T2-T190C"],
-		"name": "tdiff90C",
-		"units": "deg C",
-		"title": "Temperature-Difference",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["T2-T190F"],
-		"name": "tdiff90F",
-		"units": "deg F",
-		"title": "Temperature-Difference",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["T2-T168C"],
-		"name": "tdiff68C",
-		"units": "deg C",
-		"title": "Temperature-Difference",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["T2-T168F"],
-		"name": "tdiff68F",
-		"units": "deg F",
-		"title": "Temperature-Difference",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": [],
-		"name": "cFreq",
-		"units": "",
-		"title": "Conductivity",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["c0Sm", "c_S/m", "cond0S/m", "c0S/m", "c1S/m", "c1S/m_1", "c1S_m_1", "c1Sm"],
-		"name": "cSm",
-		"units": "S/m",
-		"title": "Conductivity",
-		"info": []
-	},
-	{
-		"aliases": [
-			"c0mScm",
-			"c_mS/cm",
-			"cond0mS/cm",
-			"c0mS/cm",
-			"c1mS/cm",
-			"c1mS/cm_1",
-			"c1mS_cm_1",
-			"c1mScm"
-		],
-		"name": "cmScm",
-		"units": "mS/cm",
-		"title": "Conductivity",
-		"info": []
-	},
-	{
-		"aliases": [
-			"c0uScm",
-			"c_uS/cm",
-			"cond0uS/cm",
-			"c0uS/cm",
-			"c1uS/cm",
-			"c1uS/cm_1",
-			"c1uS_cm_1",
-			"c1uScm"
-		],
-		"name": "cuScm",
-		"units": "μS/cm",
-		"title": "Conductivity",
-		"info": []
-	},
+  {
+    "aliases": [],
+    "name": "tFreq",
+    "units": "",
+    "title": "Temperature",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [
+      "t090C",
+      "t090Cm",
+      "t4990C",
+      "tnc90C",
+      "tv290C",
+      "t190C",
+      "tnc290C",
+      "t090C_1"
+    ],
+    "name": "t90C",
+    "units": "deg C",
+    "title": "Temperature",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": [
+      "t090F",
+      "t4990F",
+      "tnc90F",
+      "tv290F",
+      "t190F",
+      "tnc290F",
+      "t090F_1"
+    ],
+    "name": "t90F",
+    "units": "deg F",
+    "title": "Temperature",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": [
+      "t068C",
+      "t4968C",
+      "tnc68C",
+      "tv268C",
+      "tnc268C",
+      "t068C_1",
+      "t168C"
+    ],
+    "name": "t68C",
+    "units": "deg C",
+    "title": "Temperature",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": [
+      "t068F",
+      "t4968F",
+      "tnc68F",
+      "tv268F",
+      "tnc268F",
+      "t068F_1",
+      "t168F"
+    ],
+    "name": "t68F",
+    "units": "deg F",
+    "title": "Temperature",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["t090"],
+    "name": "t90",
+    "units": "deg C",
+    "title": "Temperature",
+    "info": ["SBE49"]
+  },
+  {
+    "aliases": ["t3890C", "t38_90C"],
+    "name": "t03890C",
+    "units": "deg C",
+    "title": "Temperature",
+    "info": ["Reference", "ITS-90"]
+  },
+  {
+    "aliases": ["t3890F", "t38_90F"],
+    "name": "t03890F",
+    "units": "deg F",
+    "title": "Temperature",
+    "info": ["Reference", "ITS-90"]
+  },
+  {
+    "aliases": ["t3868C", "t38_68C"],
+    "name": "t03868C",
+    "units": "deg C",
+    "title": "Temperature-Reference",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["t3868F", "t38_68F"],
+    "name": "t03868F",
+    "units": "deg F",
+    "title": "Temperature-Reference",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["t3890C1"],
+    "name": "t13890C",
+    "units": "deg C",
+    "title": "Temperature-Secondary-Sensor",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["t3890F1"],
+    "name": "t13890F",
+    "units": "deg F",
+    "title": "Temperature-Secondary-Sensor",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["t3868C1"],
+    "name": "t13868C",
+    "units": "deg C",
+    "title": "Temperature-Secondary-Sensor",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["t3868F1"],
+    "name": "t13868F",
+    "units": "deg F",
+    "title": "Temperature-Secondary-Sensor",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["T2-T190C"],
+    "name": "tdiff90C",
+    "units": "deg C",
+    "title": "Temperature-Difference",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["T2-T190F"],
+    "name": "tdiff90F",
+    "units": "deg F",
+    "title": "Temperature-Difference",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["T2-T168C"],
+    "name": "tdiff68C",
+    "units": "deg C",
+    "title": "Temperature-Difference",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["T2-T168F"],
+    "name": "tdiff68F",
+    "units": "deg F",
+    "title": "Temperature-Difference",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": [],
+    "name": "cFreq",
+    "units": "",
+    "title": "Conductivity",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [
+      "c0Sm",
+      "c_S/m",
+      "cond0S/m",
+      "c0S/m",
+      "c1S/m",
+      "c1S/m_1",
+      "c1S_m_1",
+      "c1Sm"
+    ],
+    "name": "cSm",
+    "units": "S/m",
+    "title": "Conductivity",
+    "info": []
+  },
+  {
+    "aliases": [
+      "c0mScm",
+      "c_mS/cm",
+      "cond0mS/cm",
+      "c0mS/cm",
+      "c1mS/cm",
+      "c1mS/cm_1",
+      "c1mS_cm_1",
+      "c1mScm"
+    ],
+    "name": "cmScm",
+    "units": "mS/cm",
+    "title": "Conductivity",
+    "info": []
+  },
+  {
+    "aliases": [
+      "c0uScm",
+      "c_uS/cm",
+      "cond0uS/cm",
+      "c0uS/cm",
+      "c1uS/cm",
+      "c1uS/cm_1",
+      "c1uS_cm_1",
+      "c1uScm"
+    ],
+    "name": "cuScm",
+    "units": "μS/cm",
+    "title": "Conductivity",
+    "info": []
+  },
 
-	{
-		"aliases": ["C2-C1S/m"],
-		"name": "cdiffSm",
-		"units": "S/m",
-		"title": "Conductivity-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["C2-C1mS/cm"],
-		"name": "cdiffmScm",
-		"units": "mS/cm",
-		"title": "Conductivity-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["C2-C1uS/cm"],
-		"name": "cdiffuScm",
-		"units": "μS/cm",
-		"title": "Conductivity-Difference",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "pFreq",
-		"units": "",
-		"title": "Pressure",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["pr"],
-		"name": "p",
-		"units": "db",
-		"title": "Pressure",
-		"info": ["SBE49"]
-	},
-	{
-		"aliases": ["prM"],
-		"name": "pM",
-		"units": "db",
-		"title": "Pressure",
-		"info": ["User Entered"]
-	},
-	{
-		"aliases": ["prE"],
-		"name": "pE",
-		"units": "psi",
-		"title": "Pressure",
-		"info": ["User Entered"]
-	},
-	{
-		"aliases": [],
-		"name": "prDM",
-		"units": "db",
-		"title": "Pressure",
-		"info": ["Digiquartz"]
-	},
-	{
-		"aliases": [],
-		"name": "prDE",
-		"units": "psi",
-		"title": "Pressure",
-		"info": ["Digiquartz"]
-	},
-	{
-		"aliases": ["prSM"],
-		"name": "prdM",
-		"units": "db",
-		"title": "Pressure",
-		"info": ["Strain Gauge"]
-	},
-	{
-		"aliases": ["prSE"],
-		"name": "prdE",
-		"units": "psi",
-		"title": "Pressure",
-		"info": ["Strain Gauge"]
-	},
-	{
-		"aliases": [],
-		"name": "SGptempC",
-		"units": "deg C",
-		"title": "Pressure-Temperature",
-		"info": ["Strain Gauge"]
-	},
-	{
-		"aliases": [],
-		"name": "SGptempF",
-		"units": "deg F",
-		"title": "Pressure-Temperature",
-		"info": ["Strain Gauge"]
-	},
-	{
-		"aliases": [],
-		"name": "SGptemp",
-		"units": "Counts",
-		"title": "Pressure-Temperature",
-		"info": ["Strain Gauge"]
-	},
-	{
-		"aliases": [],
-		"name": "DptempC",
-		"units": "deg C",
-		"title": "Pressure-Temperature",
-		"info": ["Digiquartz"]
-	},
-	{
-		"aliases": [],
-		"name": "DptempF",
-		"units": "deg F",
-		"title": "Pressure-Temperature",
-		"info": ["Digiquartz"]
-	},
-	{
-		"aliases": [],
-		"name": "Dptemp",
-		"units": "Counts",
-		"title": "Pressure-Temperature",
-		"info": ["Digiquartz"]
-	},
-	{
-		"aliases": [],
-		"name": "ptempC",
-		"units": "deg C",
-		"title": "Pressure-Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "ptempF",
-		"units": "deg F",
-		"title": "Pressure-Temperature",
-		"info": []
-	},
-	{
-		"aliases": ["fgp0", "fgp1", "fgp2", "fgp3", "fgp4", "fgp5", "fgp6", "fgp7"],
-		"name": null,
-		"units": "KPa",
-		"title": "Pressure-FGP",
-		"info": []
-	},
-	{
-		"aliases": ["p050m", "pr50M", "p150m", "pr50M1"],
-		"name": "p50m",
-		"units": "db",
-		"title": "Pressure-SBE50",
-		"info": ["SBE50"]
-	},
-	{
-		"aliases": ["p050e", "pr50E", "p150e", "pr50E1"],
-		"name": "p50e",
-		"units": "psi",
-		"title": "Pressure-SBE50",
-		"info": ["SBE50"]
-	},
-	{
-		"aliases": [
-			"f0",
-			"f1",
-			"f2",
-			"f3",
-			"f4",
-			"f5",
-			"f6",
-			"f7",
-			"f8",
-			"f9",
-			"f10",
-			"f11",
-			"f12",
-			"f13",
-			"f14",
-			"f15",
-			"f16",
-			"f17",
-			"f18",
-			"f19",
-			"f20",
-			"f21",
-			"f22",
-			"f23",
-			"f24",
-			"f25",
-			"f26",
-			"f27",
-			"f28",
-			"f29",
-			"f30",
-			"f31",
-			"f32",
-			"f33",
-			"f34",
-			"f35",
-			"f36"
-		],
-		"name": null,
-		"units": "Hz",
-		"title": "Frequency",
-		"info": []
-	},
-	{
-		"aliases": [
-			"v0",
-			"v1",
-			"v2",
-			"v3",
-			"v4",
-			"v5",
-			"v6",
-			"v7",
-			"v8",
-			"v9",
-			"v10",
-			"v11",
-			"v12",
-			"v13",
-			"v14",
-			"v15"
-		],
-		"name": null,
-		"units": "V",
-		"title": "Voltage",
-		"info": ["Voltage"]
-	},
-	{
-		"aliases": ["GTDDOP0", "GTDDOP1", "GTDDOPdiff"],
-		"name": null,
-		"units": "mb",
-		"title": "GTD-DO-Pressure",
-		"info": []
-	},
-	{
-		"aliases": ["GTDDOT0", "GTDDOT1", "GTDDOTdiff"],
-		"name": null,
-		"units": "deg C",
-		"title": "GTD-DO-Temperature",
-		"info": []
-	},
-	{
-		"aliases": ["GTDN2P0", "GTDN2P1", "GTDN2Pdiff"],
-		"name": null,
-		"units": "mb",
-		"title": "GTD-N2-Pressure",
-		"info": []
-	},
-	{
-		"aliases": ["GTDN2T0", "GTDN2T1", "GTDN2Tdiff"],
-		"name": null,
-		"units": "deg C",
-		"title": "GTD-N2-Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "timeS",
-		"units": "seconds",
-		"title": "Elapsed Time",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "timeM",
-		"units": "minutes",
-		"title": "Elapsed Time",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "timeH",
-		"units": "hours",
-		"title": "Elapsed Time",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "timeJ",
-		"units": "Julian Days",
-		"title": "Elapsed Time",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "timeSS",
-		"units": "seconds",
-		"title": "Elapsed Time",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "timeSM",
-		"units": "minutes",
-		"title": "Elapsed Time",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "timeSH",
-		"units": "hours",
-		"title": "Elapsed Time",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "timeSJ",
-		"units": "Julian Days",
-		"title": "Elapsed Time",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "timeN",
-		"units": "seconds since January 1, 2000",
-		"title": "Elapsed Time",
-		"info": ["NMEA"]
-	},
-	{
-		"aliases": [],
-		"name": "timeQ",
-		"units": "seconds since January 1, 1970",
-		"title": "Time",
-		"info": ["NMEA"]
-	},
-	{
-		"aliases": [],
-		"name": "timeK",
-		"units": "seconds since January 1, 2000",
-		"title": "Time",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": ["timeJV2", "timeSCP"],
-		"name": "jdays",
-		"units": "Julian Days",
-		"title": "Date",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "timeY",
-		"units": "seconds since January 1, 1970",
-		"title": "Time",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "time",
-		"units": "",
-		"title": "Date Time",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "date",
-		"units": "",
-		"title": "Date",
-		"info": ["software"]
-	},
-	{
-		"aliases": [],
-		"name": "timeI",
-		"units": "",
-		"title": "Date Time",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "timeNMEA",
-		"units": "",
-		"title": "Date Time",
-		"info": ["NMEA"]
-	},
-	{
-		"aliases": [],
-		"name": "dateI",
-		"units": "",
-		"title": "Date",
-		"info": ["instrument"]
-	},
-	{
-		"aliases": [],
-		"name": "dateN",
-		"units": "",
-		"title": "Date",
-		"info": ["NMEA"]
-	},
-	{
-		"aliases": [],
-		"name": "timeIiso",
-		"units": "",
-		"title": "Date Time",
-		"info": ["instrument ISO"]
-	},
-	{
-		"aliases": [],
-		"name": "timeSiso",
-		"units": "",
-		"title": "Date Time",
-		"info": ["software ISO"]
-	},
-	{
-		"aliases": [],
-		"name": "timeNiso",
-		"units": "",
-		"title": "Date Time",
-		"info": ["NMEA ISO"]
-	},
-	{
-		"aliases": [],
-		"name": "latitude",
-		"units": "deg",
-		"title": "Latitude",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "longitude",
-		"units": "deg",
-		"title": "Longitude",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "depSM",
-		"units": "m",
-		"title": "Depth",
-		"info": ["salt water"]
-	},
-	{
-		"aliases": [],
-		"name": "depSF",
-		"units": "ft",
-		"title": "Depth",
-		"info": ["salt water"]
-	},
-	{
-		"aliases": [],
-		"name": "depFM",
-		"units": "m",
-		"title": "Depth",
-		"info": ["fresh water"]
-	},
-	{
-		"aliases": [],
-		"name": "depFF",
-		"units": "ft",
-		"title": "Depth",
-		"info": ["fresh water"]
-	},
-	{
-		"aliases": [],
-		"name": "dNMEA",
-		"units": "m",
-		"title": "Depth",
-		"info": ["NMEA, salt water"]
-	},
-	{
-		"aliases": ["potemp090C", "potemp190C", "th090C", "th190C"],
-		"name": "potemp90C",
-		"units": "deg C",
-		"title": "Potential-Temperature",
-		"info": []
-	},
-	{
-		"aliases": ["potemp090F", "potemp190F", "th090F", "th190F"],
-		"name": "potemp90F",
-		"units": "deg F",
-		"title": "Potential-Temperature",
-		"info": []
-	},
-	{
-		"aliases": ["potemp068C", "potemp168C", "th068C", "th168C"],
-		"name": "potemp68C",
-		"units": "deg C",
-		"title": "Potential-Temperature",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["potemp068F", "potemp168F", "th068F", "th168F"],
-		"name": "potemp68F",
-		"units": "deg F",
-		"title": "Potential-Temperature",
-		"info": ["IPTS-68"]
-	},
+  {
+    "aliases": ["C2-C1S/m"],
+    "name": "cdiffSm",
+    "units": "S/m",
+    "title": "Conductivity-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["C2-C1mS/cm"],
+    "name": "cdiffmScm",
+    "units": "mS/cm",
+    "title": "Conductivity-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["C2-C1uS/cm"],
+    "name": "cdiffuScm",
+    "units": "μS/cm",
+    "title": "Conductivity-Difference",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "pFreq",
+    "units": "",
+    "title": "Pressure",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["pr"],
+    "name": "p",
+    "units": "db",
+    "title": "Pressure",
+    "info": ["SBE49"]
+  },
+  {
+    "aliases": ["prM"],
+    "name": "pM",
+    "units": "db",
+    "title": "Pressure",
+    "info": ["User Entered"]
+  },
+  {
+    "aliases": ["prE"],
+    "name": "pE",
+    "units": "psi",
+    "title": "Pressure",
+    "info": ["User Entered"]
+  },
+  {
+    "aliases": [],
+    "name": "prDM",
+    "units": "db",
+    "title": "Pressure",
+    "info": ["Digiquartz"]
+  },
+  {
+    "aliases": [],
+    "name": "prDE",
+    "units": "psi",
+    "title": "Pressure",
+    "info": ["Digiquartz"]
+  },
+  {
+    "aliases": ["prSM"],
+    "name": "prdM",
+    "units": "db",
+    "title": "Pressure",
+    "info": ["Strain Gauge"]
+  },
+  {
+    "aliases": ["prSE"],
+    "name": "prdE",
+    "units": "psi",
+    "title": "Pressure",
+    "info": ["Strain Gauge"]
+  },
+  {
+    "aliases": [],
+    "name": "SGptempC",
+    "units": "deg C",
+    "title": "Pressure-Temperature",
+    "info": ["Strain Gauge"]
+  },
+  {
+    "aliases": [],
+    "name": "SGptempF",
+    "units": "deg F",
+    "title": "Pressure-Temperature",
+    "info": ["Strain Gauge"]
+  },
+  {
+    "aliases": [],
+    "name": "SGptemp",
+    "units": "Counts",
+    "title": "Pressure-Temperature",
+    "info": ["Strain Gauge"]
+  },
+  {
+    "aliases": [],
+    "name": "DptempC",
+    "units": "deg C",
+    "title": "Pressure-Temperature",
+    "info": ["Digiquartz"]
+  },
+  {
+    "aliases": [],
+    "name": "DptempF",
+    "units": "deg F",
+    "title": "Pressure-Temperature",
+    "info": ["Digiquartz"]
+  },
+  {
+    "aliases": [],
+    "name": "Dptemp",
+    "units": "Counts",
+    "title": "Pressure-Temperature",
+    "info": ["Digiquartz"]
+  },
+  {
+    "aliases": [],
+    "name": "ptempC",
+    "units": "deg C",
+    "title": "Pressure-Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "ptempF",
+    "units": "deg F",
+    "title": "Pressure-Temperature",
+    "info": []
+  },
+  {
+    "aliases": ["fgp0", "fgp1", "fgp2", "fgp3", "fgp4", "fgp5", "fgp6", "fgp7"],
+    "name": null,
+    "units": "KPa",
+    "title": "Pressure-FGP",
+    "info": []
+  },
+  {
+    "aliases": ["p050m", "pr50M", "p150m", "pr50M1"],
+    "name": "p50m",
+    "units": "db",
+    "title": "Pressure-SBE50",
+    "info": ["SBE50"]
+  },
+  {
+    "aliases": ["p050e", "pr50E", "p150e", "pr50E1"],
+    "name": "p50e",
+    "units": "psi",
+    "title": "Pressure-SBE50",
+    "info": ["SBE50"]
+  },
+  {
+    "aliases": [
+      "f0",
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36"
+    ],
+    "name": null,
+    "units": "Hz",
+    "title": "Frequency",
+    "info": []
+  },
+  {
+    "aliases": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7",
+      "v8",
+      "v9",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15"
+    ],
+    "name": null,
+    "units": "V",
+    "title": "Voltage",
+    "info": ["Voltage"]
+  },
+  {
+    "aliases": ["GTDDOP0", "GTDDOP1", "GTDDOPdiff"],
+    "name": null,
+    "units": "mb",
+    "title": "GTD-DO-Pressure",
+    "info": []
+  },
+  {
+    "aliases": ["GTDDOT0", "GTDDOT1", "GTDDOTdiff"],
+    "name": null,
+    "units": "deg C",
+    "title": "GTD-DO-Temperature",
+    "info": []
+  },
+  {
+    "aliases": ["GTDN2P0", "GTDN2P1", "GTDN2Pdiff"],
+    "name": null,
+    "units": "mb",
+    "title": "GTD-N2-Pressure",
+    "info": []
+  },
+  {
+    "aliases": ["GTDN2T0", "GTDN2T1", "GTDN2Tdiff"],
+    "name": null,
+    "units": "deg C",
+    "title": "GTD-N2-Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "timeS",
+    "units": "seconds",
+    "title": "Elapsed Time",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "timeM",
+    "units": "minutes",
+    "title": "Elapsed Time",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "timeH",
+    "units": "hours",
+    "title": "Elapsed Time",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "timeJ",
+    "units": "Julian Days",
+    "title": "Elapsed Time",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "timeSS",
+    "units": "seconds",
+    "title": "Elapsed Time",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "timeSM",
+    "units": "minutes",
+    "title": "Elapsed Time",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "timeSH",
+    "units": "hours",
+    "title": "Elapsed Time",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "timeSJ",
+    "units": "Julian Days",
+    "title": "Elapsed Time",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "timeN",
+    "units": "seconds since January 1, 2000",
+    "title": "Elapsed Time",
+    "info": ["NMEA"]
+  },
+  {
+    "aliases": [],
+    "name": "timeQ",
+    "units": "seconds since January 1, 1970",
+    "title": "Time",
+    "info": ["NMEA"]
+  },
+  {
+    "aliases": [],
+    "name": "timeK",
+    "units": "seconds since January 1, 2000",
+    "title": "Time",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": ["timeJV2", "timeSCP"],
+    "name": "jdays",
+    "units": "Julian Days",
+    "title": "Date",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "timeY",
+    "units": "seconds since January 1, 1970",
+    "title": "Time",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "time",
+    "units": "",
+    "title": "Date Time",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "date",
+    "units": "",
+    "title": "Date",
+    "info": ["software"]
+  },
+  {
+    "aliases": [],
+    "name": "timeI",
+    "units": "",
+    "title": "Date Time",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "timeNMEA",
+    "units": "",
+    "title": "Date Time",
+    "info": ["NMEA"]
+  },
+  {
+    "aliases": [],
+    "name": "dateI",
+    "units": "",
+    "title": "Date",
+    "info": ["instrument"]
+  },
+  {
+    "aliases": [],
+    "name": "dateN",
+    "units": "",
+    "title": "Date",
+    "info": ["NMEA"]
+  },
+  {
+    "aliases": [],
+    "name": "timeIiso",
+    "units": "",
+    "title": "Date Time",
+    "info": ["instrument ISO"]
+  },
+  {
+    "aliases": [],
+    "name": "timeSiso",
+    "units": "",
+    "title": "Date Time",
+    "info": ["software ISO"]
+  },
+  {
+    "aliases": [],
+    "name": "timeNiso",
+    "units": "",
+    "title": "Date Time",
+    "info": ["NMEA ISO"]
+  },
+  {
+    "aliases": [],
+    "name": "latitude",
+    "units": "deg",
+    "title": "Latitude",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "longitude",
+    "units": "deg",
+    "title": "Longitude",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "depSM",
+    "units": "m",
+    "title": "Depth",
+    "info": ["salt water"]
+  },
+  {
+    "aliases": [],
+    "name": "depSF",
+    "units": "ft",
+    "title": "Depth",
+    "info": ["salt water"]
+  },
+  {
+    "aliases": [],
+    "name": "depFM",
+    "units": "m",
+    "title": "Depth",
+    "info": ["fresh water"]
+  },
+  {
+    "aliases": [],
+    "name": "depFF",
+    "units": "ft",
+    "title": "Depth",
+    "info": ["fresh water"]
+  },
+  {
+    "aliases": [],
+    "name": "dNMEA",
+    "units": "m",
+    "title": "Depth",
+    "info": ["NMEA, salt water"]
+  },
+  {
+    "aliases": ["potemp090C", "potemp190C", "th090C", "th190C"],
+    "name": "potemp90C",
+    "units": "deg C",
+    "title": "Potential-Temperature",
+    "info": []
+  },
+  {
+    "aliases": ["potemp090F", "potemp190F", "th090F", "th190F"],
+    "name": "potemp90F",
+    "units": "deg F",
+    "title": "Potential-Temperature",
+    "info": []
+  },
+  {
+    "aliases": ["potemp068C", "potemp168C", "th068C", "th168C"],
+    "name": "potemp68C",
+    "units": "deg C",
+    "title": "Potential-Temperature",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["potemp068F", "potemp168F", "th068F", "th168F"],
+    "name": "potemp68F",
+    "units": "deg F",
+    "title": "Potential-Temperature",
+    "info": ["IPTS-68"]
+  },
 
-	{
-		"aliases": ["th090Cdiff"],
-		"name": "potemp90Cdiff",
-		"units": "deg C",
-		"title": "Potential-Temperature-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["th090Fdiff"],
-		"name": "potemp90Fdiff",
-		"units": "deg F",
-		"title": "Potential-Temperature-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["th068Cdiff"],
-		"name": "potemp68Cdiff",
-		"units": "deg C",
-		"title": "Potential-Temperature-Difference",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["th068Fdiff"],
-		"name": "potemp68Fdiff",
-		"units": "deg F",
-		"title": "Potential-Temperature-Difference",
-		"info": ["IPTS-68"]
-	},
+  {
+    "aliases": ["th090Cdiff"],
+    "name": "potemp90Cdiff",
+    "units": "deg C",
+    "title": "Potential-Temperature-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["th090Fdiff"],
+    "name": "potemp90Fdiff",
+    "units": "deg F",
+    "title": "Potential-Temperature-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["th068Cdiff"],
+    "name": "potemp68Cdiff",
+    "units": "deg C",
+    "title": "Potential-Temperature-Difference",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["th068Fdiff"],
+    "name": "potemp68Fdiff",
+    "units": "deg F",
+    "title": "Potential-Temperature-Difference",
+    "info": ["IPTS-68"]
+  },
 
-	{
-		"aliases": ["tha090C", "tha190C"],
-		"name": "tha90C",
-		"units": "deg C",
-		"title": "Potential-Temperature-Anomaly",
-		"info": []
-	},
-	{
-		"aliases": ["tha090F", "tha190F"],
-		"name": "tha90F",
-		"units": "deg F",
-		"title": "Potential-Temperature-Anomaly",
-		"info": []
-	},
-	{
-		"aliases": ["tha068C", "tha168C"],
-		"name": "tha68C",
-		"units": "deg C",
-		"title": "Potential-Temperature-Anomaly",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["tha068F", "tha168F"],
-		"name": "tha68F",
-		"units": "deg F",
-		"title": "Potential-Temperature-Anomaly",
-		"info": ["IPTS-68"]
-	},
+  {
+    "aliases": ["tha090C", "tha190C"],
+    "name": "tha90C",
+    "units": "deg C",
+    "title": "Potential-Temperature-Anomaly",
+    "info": []
+  },
+  {
+    "aliases": ["tha090F", "tha190F"],
+    "name": "tha90F",
+    "units": "deg F",
+    "title": "Potential-Temperature-Anomaly",
+    "info": []
+  },
+  {
+    "aliases": ["tha068C", "tha168C"],
+    "name": "tha68C",
+    "units": "deg C",
+    "title": "Potential-Temperature-Anomaly",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["tha068F", "tha168F"],
+    "name": "tha68F",
+    "units": "deg F",
+    "title": "Potential-Temperature-Anomaly",
+    "info": ["IPTS-68"]
+  },
 
-	{
-		"aliases": ["pta090C"],
-		"name": "pta90C",
-		"units": "deg C",
-		"title": "Potential-Temperature-Anomaly",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["pta090F"],
-		"name": "pta90F",
-		"units": "deg F",
-		"title": "Potential-Temperature-Anomaly",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["pta068C"],
-		"name": "pta68C",
-		"units": "deg C",
-		"title": "Potential-Temperature-Anomaly",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["pta068F"],
-		"name": "pta68F",
-		"units": "deg F",
-		"title": "Potential-Temperature-Anomaly",
-		"info": ["IPTS-68"]
-	},
-	{
-		"aliases": ["sal00", "psal1", "sal11", "practicalSalinity", "psal0"],
-		"name": "sal",
-		"units": "PSU",
-		"title": "Salinity",
-		"info": ["EOS-80"]
-	},
-	{
-		"aliases": ["secS-priS"],
-		"name": "psaldiff",
-		"units": "PSU",
-		"title": "Salinity",
-		"info": ["EOS-80"]
-	},
-	{
-		"aliases": ["potentialDensity"],
-		"name": "sgth",
-		"units": "sigma-theta, kg/m^3",
-		"title": "Potential Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["rho0", "rho1", "density00", "density11"],
-		"name": "density",
-		"units": "density, kg/m^3",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
+  {
+    "aliases": ["pta090C"],
+    "name": "pta90C",
+    "units": "deg C",
+    "title": "Potential-Temperature-Anomaly",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["pta090F"],
+    "name": "pta90F",
+    "units": "deg F",
+    "title": "Potential-Temperature-Anomaly",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["pta068C"],
+    "name": "pta68C",
+    "units": "deg C",
+    "title": "Potential-Temperature-Anomaly",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["pta068F"],
+    "name": "pta68F",
+    "units": "deg F",
+    "title": "Potential-Temperature-Anomaly",
+    "info": ["IPTS-68"]
+  },
+  {
+    "aliases": ["sal00", "psal1", "sal11", "practicalSalinity", "psal0"],
+    "name": "sal",
+    "units": "PSU",
+    "title": "Salinity",
+    "info": ["EOS-80"]
+  },
+  {
+    "aliases": ["secS-priS"],
+    "name": "psaldiff",
+    "units": "PSU",
+    "title": "Salinity",
+    "info": ["EOS-80"]
+  },
+  {
+    "aliases": ["potentialDensity"],
+    "name": "sgth",
+    "units": "sigma-theta, kg/m^3",
+    "title": "Potential Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["rho0", "rho1", "density00", "density11"],
+    "name": "density",
+    "units": "density, kg/m^3",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
 
-	{
-		"aliases": ["sigma-é00", "sigma-é11", "sigma-theta00", "sigma-theta11"],
-		"name": "sigma-theta",
-		"units": "sigma-theta (p=0 db), kg/m^3-1000",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
+  {
+    "aliases": ["sigma-é00", "sigma-é11", "sigma-theta00", "sigma-theta11"],
+    "name": "sigma-theta",
+    "units": "sigma-theta (p=0 db), kg/m^3-1000",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
 
-	{
-		"aliases": ["sigma-t00", "sigma-t11"],
-		"name": "sigma-t",
-		"units": "sigma-t (p=0 db), kg/m^3-1000",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
-	{
-		"aliases": ["sigma-100", "sigma-111"],
-		"name": "sigma-1",
-		"units": "sigma-1 (p=1000 db), kg/m^3-1000",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
-	{
-		"aliases": ["sigma-200", "sigma-211"],
-		"name": "sigma-2",
-		"units": "sigma-2 (p=2000 db), kg/m^3-1000",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
-	{
-		"aliases": ["sigma-300", "sigma-311"],
-		"name": "sigma-3",
-		"units": "sigma-3 (p=3000 db), kg/m^3-1000",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
-	{
-		"aliases": ["sigma-400", "sigma-411"],
-		"name": "sigma-4",
-		"units": "sigma-4 (p=4000 db), kg/m^3-1000",
-		"title": "Density",
-		"info": ["EOS-80"]
-	},
+  {
+    "aliases": ["sigma-t00", "sigma-t11"],
+    "name": "sigma-t",
+    "units": "sigma-t (p=0 db), kg/m^3-1000",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
+  {
+    "aliases": ["sigma-100", "sigma-111"],
+    "name": "sigma-1",
+    "units": "sigma-1 (p=1000 db), kg/m^3-1000",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
+  {
+    "aliases": ["sigma-200", "sigma-211"],
+    "name": "sigma-2",
+    "units": "sigma-2 (p=2000 db), kg/m^3-1000",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
+  {
+    "aliases": ["sigma-300", "sigma-311"],
+    "name": "sigma-3",
+    "units": "sigma-3 (p=3000 db), kg/m^3-1000",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
+  {
+    "aliases": ["sigma-400", "sigma-411"],
+    "name": "sigma-4",
+    "units": "sigma-4 (p=4000 db), kg/m^3-1000",
+    "title": "Density",
+    "info": ["EOS-80"]
+  },
 
-	{
-		"aliases": ["D2-D1, d"],
-		"name": "rhodiff",
-		"units": "density, kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["D2-D1,th"],
-		"name": "sgthdiff",
-		"units": "sigma-theta, kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["D2-D1,t"],
-		"name": "sgtdiff",
-		"units": "sigma-t, kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["D2-D1,1"],
-		"name": "sg1diff",
-		"units": "sigma-1 (p=1000 db), kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["D2-D1,2"],
-		"name": "sg2diff",
-		"units": "sigma-2 (p=1000 db), kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["D2-D1,3"],
-		"name": "sg3diff",
-		"units": "sigma-3 (p=1000 db), kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["D2-D1,4"],
-		"name": "sg4diff",
-		"units": "sigma-4 (p=1000 db), kg/m^3",
-		"title": "Density-Difference",
-		"info": []
-	},
-	{
-		"aliases": ["sv0CM", "sv1CM", "svCM1"],
-		"name": "svCM",
-		"units": "Chen-Millero, m/s",
-		"title": "Sound-Velocity",
-		"info": []
-	},
-	{
-		"aliases": ["sv0CF", "sv1CF", "svCF1"],
-		"name": "svCF",
-		"units": "Chen-Millero, ft/s",
-		"title": "Sound-Velocity",
-		"info": []
-	},
-	{
-		"aliases": ["sv0DM", "sv1DM", "svDM1"],
-		"name": "svDM",
-		"units": "Delgrosso, m/s",
-		"title": "Sound-Velocity",
-		"info": []
-	},
-	{
-		"aliases": ["sv0DF", "sv1DF", "svDF1"],
-		"name": "svDF",
-		"units": "Delgrosso, ft/s",
-		"title": "Sound-Velocity",
-		"info": []
-	},
-	{
-		"aliases": ["sv0WM", "sv1WM", "svWM1"],
-		"name": "svWM",
-		"units": "Wilson, m/s",
-		"title": "Sound-Velocity",
-		"info": []
-	},
-	{
-		"aliases": ["sv0WF", "sv1WF", "svWF1"],
-		"name": "svWF",
-		"units": "Wilson, ft/s",
-		"title": "Sound-Velocity",
-		"info": []
-	},
+  {
+    "aliases": ["D2-D1, d"],
+    "name": "rhodiff",
+    "units": "density, kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["D2-D1,th"],
+    "name": "sgthdiff",
+    "units": "sigma-theta, kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["D2-D1,t"],
+    "name": "sgtdiff",
+    "units": "sigma-t, kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["D2-D1,1"],
+    "name": "sg1diff",
+    "units": "sigma-1 (p=1000 db), kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["D2-D1,2"],
+    "name": "sg2diff",
+    "units": "sigma-2 (p=1000 db), kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["D2-D1,3"],
+    "name": "sg3diff",
+    "units": "sigma-3 (p=1000 db), kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["D2-D1,4"],
+    "name": "sg4diff",
+    "units": "sigma-4 (p=1000 db), kg/m^3",
+    "title": "Density-Difference",
+    "info": []
+  },
+  {
+    "aliases": ["sv0CM", "sv1CM", "svCM1"],
+    "name": "svCM",
+    "units": "Chen-Millero, m/s",
+    "title": "Sound-Velocity",
+    "info": []
+  },
+  {
+    "aliases": ["sv0CF", "sv1CF", "svCF1"],
+    "name": "svCF",
+    "units": "Chen-Millero, ft/s",
+    "title": "Sound-Velocity",
+    "info": []
+  },
+  {
+    "aliases": ["sv0DM", "sv1DM", "svDM1"],
+    "name": "svDM",
+    "units": "Delgrosso, m/s",
+    "title": "Sound-Velocity",
+    "info": []
+  },
+  {
+    "aliases": ["sv0DF", "sv1DF", "svDF1"],
+    "name": "svDF",
+    "units": "Delgrosso, ft/s",
+    "title": "Sound-Velocity",
+    "info": []
+  },
+  {
+    "aliases": ["sv0WM", "sv1WM", "svWM1"],
+    "name": "svWM",
+    "units": "Wilson, m/s",
+    "title": "Sound-Velocity",
+    "info": []
+  },
+  {
+    "aliases": ["sv0WF", "sv1WF", "svWF1"],
+    "name": "svWF",
+    "units": "Wilson, ft/s",
+    "title": "Sound-Velocity",
+    "info": []
+  },
 
-	{
-		"aliases": [],
-		"name": "iowSv",
-		"units": "IOW sound velocity sensor, m/s",
-		"title": "Sound-Velocity-IOW",
-		"info": []
-	},
-	{
-		"aliases": ["sbeSv-iowSv"],
-		"name": "svdiff",
-		"units": "SBE CTD - IOW SV sensor, m/s",
-		"title": "Sound-Velocity-IOW",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "avgsvCM",
-		"units": "Chen-Millero, m/s",
-		"title": "Sound-Velocity-Average",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "avgsvCF",
-		"units": "Chen-Millero, ft/s",
-		"title": "Sound-Velocity-Average",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "avgsvDM",
-		"units": "Delgrosso, m/s",
-		"title": "Sound-Velocity-Average",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "avgsvDF",
-		"units": "Delgrosso, ft/s",
-		"title": "Sound-Velocity-Average",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "avgsvWM",
-		"units": "Wilson, m/s",
-		"title": "Sound-Velocity-Average",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "avgsvWF",
-		"units": "Wilson, ft/s",
-		"title": "Sound-Velocity-Average",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "N",
-		"units": "cycles/hour",
-		"title": "Buoyancy",
-		"info": []
-	},
-	{
-		"aliases": ["N^2"],
-		"name": "N2",
-		"units": "rad^2/s^2",
-		"title": "Buoyancy",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "accM",
-		"units": "m/s^2",
-		"title": "Acceleration",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "accF",
-		"units": "ft/s^2",
-		"title": "Acceleration",
-		"info": []
-	},
-	{
-		"aliases": ["dz/dtM"],
-		"name": "dzdtM",
-		"units": "m/s",
-		"title": "Descent-Rate",
-		"info": []
-	},
-	{
-		"aliases": ["dz/dtF"],
-		"name": "dzdtF",
-		"units": "ft/s",
-		"title": "Descent-Rate",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "sfdSM",
-		"units": "salt water, m",
-		"title": "Seafloor-Depth",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "sfdSF",
-		"units": "salt water, ft",
-		"title": "Seafloor-Depth",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "sfdFM",
-		"units": "fresh water, m",
-		"title": "Seafloor-Depth",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "sfdFF",
-		"units": "fresh water, ft",
-		"title": "Seafloor-Depth",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "dm",
-		"units": "10 J/kg",
-		"title": "Dynamic-Meters",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "gpa",
-		"units": "J/kg",
-		"title": "Geopotential-Anomaly",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "pla",
-		"units": "?",
-		"title": "Plume-Anomaly",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "sva",
-		"units": "10^-8 *m^3/kg",
-		"title": "Specific-Volume-Anomaly",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "E",
-		"units": "rad^2/m",
-		"title": "Stability",
-		"info": []
-	},
-	{
-		"aliases": ["E10^-8"],
-		"name": "E8",
-		"units": "10^-8 *rad^2/m",
-		"title": "E10^-8",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "tsa",
-		"units": "10^-8 *m^3/kg",
-		"title": "Thermosteric-Anomaly",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "specc",
-		"units": "uS/cm",
-		"title": "Specific-Conductance",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "speccumhoscm",
-		"units": "umhos/cm",
-		"title": "Specific-Conductance",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "speccmsm",
-		"units": "mS/cm",
-		"title": "Specific-Conductance",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "speccmmhoscm",
-		"units": "mmhos/cm",
-		"title": "Specific-Conductance",
-		"info": []
-	},
-	{
-		"aliases": ["sbeox0V", "sbeox1V_1", "sbeox1V"],
-		"name": "sbeoxV",
-		"units": "V",
-		"title": "Oxygen-Raw-43",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["sbeox0F", "sbeox1F"],
-		"name": "sbeoxF",
-		"units": "Hz",
-		"title": "Oxygen-Raw-43",
-		"info": ["Raw"]
-	},
+  {
+    "aliases": [],
+    "name": "iowSv",
+    "units": "IOW sound velocity sensor, m/s",
+    "title": "Sound-Velocity-IOW",
+    "info": []
+  },
+  {
+    "aliases": ["sbeSv-iowSv"],
+    "name": "svdiff",
+    "units": "SBE CTD - IOW SV sensor, m/s",
+    "title": "Sound-Velocity-IOW",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "avgsvCM",
+    "units": "Chen-Millero, m/s",
+    "title": "Sound-Velocity-Average",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "avgsvCF",
+    "units": "Chen-Millero, ft/s",
+    "title": "Sound-Velocity-Average",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "avgsvDM",
+    "units": "Delgrosso, m/s",
+    "title": "Sound-Velocity-Average",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "avgsvDF",
+    "units": "Delgrosso, ft/s",
+    "title": "Sound-Velocity-Average",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "avgsvWM",
+    "units": "Wilson, m/s",
+    "title": "Sound-Velocity-Average",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "avgsvWF",
+    "units": "Wilson, ft/s",
+    "title": "Sound-Velocity-Average",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "N",
+    "units": "cycles/hour",
+    "title": "Buoyancy",
+    "info": []
+  },
+  {
+    "aliases": ["N^2"],
+    "name": "N2",
+    "units": "rad^2/s^2",
+    "title": "Buoyancy",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "accM",
+    "units": "m/s^2",
+    "title": "Acceleration",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "accF",
+    "units": "ft/s^2",
+    "title": "Acceleration",
+    "info": []
+  },
+  {
+    "aliases": ["dz/dtM"],
+    "name": "dzdtM",
+    "units": "m/s",
+    "title": "Descent-Rate",
+    "info": []
+  },
+  {
+    "aliases": ["dz/dtF"],
+    "name": "dzdtF",
+    "units": "ft/s",
+    "title": "Descent-Rate",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sfdSM",
+    "units": "salt water, m",
+    "title": "Seafloor-Depth",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sfdSF",
+    "units": "salt water, ft",
+    "title": "Seafloor-Depth",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sfdFM",
+    "units": "fresh water, m",
+    "title": "Seafloor-Depth",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sfdFF",
+    "units": "fresh water, ft",
+    "title": "Seafloor-Depth",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "dm",
+    "units": "10 J/kg",
+    "title": "Dynamic-Meters",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "gpa",
+    "units": "J/kg",
+    "title": "Geopotential-Anomaly",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "pla",
+    "units": "?",
+    "title": "Plume-Anomaly",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sva",
+    "units": "10^-8 *m^3/kg",
+    "title": "Specific-Volume-Anomaly",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "E",
+    "units": "rad^2/m",
+    "title": "Stability",
+    "info": []
+  },
+  {
+    "aliases": ["E10^-8"],
+    "name": "E8",
+    "units": "10^-8 *rad^2/m",
+    "title": "E10^-8",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "tsa",
+    "units": "10^-8 *m^3/kg",
+    "title": "Thermosteric-Anomaly",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "specc",
+    "units": "uS/cm",
+    "title": "Specific-Conductance",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "speccumhoscm",
+    "units": "umhos/cm",
+    "title": "Specific-Conductance",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "speccmsm",
+    "units": "mS/cm",
+    "title": "Specific-Conductance",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "speccmmhoscm",
+    "units": "mmhos/cm",
+    "title": "Specific-Conductance",
+    "info": []
+  },
+  {
+    "aliases": ["sbeox0V", "sbeox1V_1", "sbeox1V"],
+    "name": "sbeoxV",
+    "units": "V",
+    "title": "Oxygen-Raw-43",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["sbeox0F", "sbeox1F"],
+    "name": "sbeoxF",
+    "units": "Hz",
+    "title": "Oxygen-Raw-43",
+    "info": ["Raw"]
+  },
 
-	{
-		"aliases": [
-			"sbeox0ML_L",
-			"sbeox0ML/L",
-			"sbeox0mL_L",
-			"sbeox1ML/L",
-			"sbeox1ML/L_1",
-			"sbeox1ML_L_1",
-			"sbeox1mL_L"
-		],
-		"name": "sbeoxMLL",
-		"units": "mL/L",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": [
-			"sbeox0Mg_L",
-			"sbeox0Mg/L",
-			"sbeox0mg_L",
-			"sbeox1Mg/L",
-			"sbeox1Mg/L_1",
-			"sbeox1Mg_L_1",
-			"sbeox1mg_L"
-		],
-		"name": "sbeoxMgL",
-		"units": "mg/L",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": ["sbeox0PS", "sbeox1PS", "sbeox1PS_1"],
-		"name": "sbeoxPS",
-		"units": "% saturation",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": [
-			"sbeox0um_kg",
-			"sbeox0Mm/Kg",
-			"sbeox0mum_kg",
-			"sbeox1Mm/Kg",
-			"sbeox1Mm/Kg_1",
-			"sbeox1Mm_Kg_1",
-			"sbeox1mum_kg",
-			"sbeox1um_kg"
-		],
-		"name": "sbeoxumKg",
-		"units": "umol/kg",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": [
-			"sbeox0um_L",
-			"sbeox0Mm/L",
-			"sbeox0mum_L",
-			"sbeox1Mm/L",
-			"sbeox1Mm/L_1",
-			"sbeox1mum_L",
-			"sbeox1um_L"
-		],
-		"name": "sbeoxumL",
-		"units": "umol/L",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": ["sbeox0dOV_dT", "sbeox0dOV/dT", "sbeox1dOV/dT", "sbeox1dOV_dT"],
-		"name": "sbeoxdOVdT",
-		"units": "V/s",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": ["sbeox0ML_Ldiff", "sbeox0ML/Ldiff"],
-		"name": "sbeoxMLLdiff",
-		"units": "ml/l",
-		"title": "Oxygen",
-		"info": ["Difference", "SBE43"]
-	},
-	{
-		"aliases": ["sbeox0Mg_Ldiff", "sbeox0Mg/Ldiff"],
-		"name": "sbeoxMgLdiff",
-		"units": "mg/l",
-		"title": "Oxygen",
-		"info": ["Difference", "SBE43"]
-	},
-	{
-		"aliases": ["sbeox0PSdiff"],
-		"name": "sbeoxPSdiff",
-		"units": "% saturation",
-		"title": "Oxygen",
-		"info": ["Difference", "SBE43"]
-	},
-	{
-		"aliases": ["sbeox0Mm_Kgdiff", "sbeox0Mm/Kgdiff"],
-		"name": "sbeoxMmKgdiff",
-		"units": "umol/kg",
-		"title": "Oxygen",
-		"info": ["Difference", "SBE43"]
-	},
-	{
-		"aliases": ["sbeox0Mm_Ldiff", "sbeox0Mm/Ldiff"],
-		"name": "sbeoxMmLdiff",
-		"units": "umol/l",
-		"title": "Oxygen",
-		"info": ["Difference", "SBE43"]
-	},
-	{
-		"aliases": ["sbeoxpd1"],
-		"name": "sbeoxpd",
-		"units": "usec",
-		"title": "Oxygen",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["sbeoxpdv1"],
-		"name": "sbeoxpdv",
-		"units": "V",
-		"title": "Oxygen",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["sbeoxtv1"],
-		"name": "sbeoxtv",
-		"units": "V",
-		"title": "Oxygen Temperature",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["sbeoxTC1"],
-		"name": "sbeoxTC",
-		"units": "deg C",
-		"title": "Oxygen Temperature",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["sbeoxTF1"],
-		"name": "sbeoxTF",
-		"units": "deg F",
-		"title": "Oxygen Temperature",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["sbeopoxML_L", "sbeopoxML/L", "sbeopoxML/L1", "sbeopoxML_L1"],
-		"name": "sbeopoxMLL",
-		"units": "ml/l",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": ["sbeopoxMg_L", "sbeopoxMg/L", "sbeopoxMg/L1", "sbeopoxMg_L1"],
-		"name": "sbeopoxMgL",
-		"units": "mg/l",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": ["sbeopoxPS1"],
-		"name": "sbeopoxPS",
-		"units": "% saturation",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": [
-			"sbeopoxum_Kg",
-			"sbeopoxMm/Kg",
-			"sbeopoxMm_Kg",
-			"SbeopoxMm/Kg1",
-			"SbeopoxMm_Kg1",
-			"sbeopoxum_Kg1"
-		],
-		"name": "sbeopoxumKg",
-		"units": "umol/kg",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": [
-			"sbeopoxum_L",
-			"sbeopoxMm/L",
-			"sbeopoxMm_L",
-			"SbeopoxMm_L1",
-			"sbeopoxMm/L1",
-			"sbeopoxMm_L1",
-			"sbeopoxum_L1"
-		],
-		"name": "sbeopoxumL",
-		"units": "umol/l",
-		"title": "Oxygen",
-		"info": []
-	},
-	{
-		"aliases": ["opoxML_L", "opoxML/L"],
-		"name": "opoxMLL",
-		"units": "ml/l",
-		"title": "Optode-Aanderaa",
-		"info": []
-	},
-	{
-		"aliases": ["opoxMg_L", "opoxMg/L"],
-		"name": "opoxMgL",
-		"units": "mg/l",
-		"title": "Optode-Aanderaa",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "opoxPS",
-		"units": "% saturation",
-		"title": "Optode-Aanderaa",
-		"info": []
-	},
-	{
-		"aliases": ["opoxum_L", "opoxMm/L", "opoxMm_L"],
-		"name": "opoxumL",
-		"units": "umol/l",
-		"title": "Optode-Aanderaa",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxC",
-		"units": "uA",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxsC",
-		"units": "uA",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxTC",
-		"units": "deg C",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxTF",
-		"units": "deg F",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxsTC",
-		"units": "deg C",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxsTF",
-		"units": "deg F",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxML_L", "oxML/L"],
-		"name": "oxMLL",
-		"units": "ml/l",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxMg_L", "oxMg/L"],
-		"name": "oxMgL",
-		"units": "mg/l",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxPS",
-		"units": "% saturation",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxMm/Kg"],
-		"name": "oxumKg",
-		"units": "umol/kg",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxdOC_dT", "oxdOC/dT"],
-		"name": "oxdOCdT",
-		"units": "doc/dt",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxsML_L", "oxsML/L"],
-		"name": "oxsMLL",
-		"units": "ml/l",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxsMg_L", "oxsMg/L"],
-		"name": "oxsMgL",
-		"units": "mg/l",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "oxsPS",
-		"units": "% saturation",
-		"title": "Beckman-YSI",
-		"info": []
-	},
-	{
-		"aliases": ["oxsMm/Kg", "oxsMm_Kg"],
-		"name": "oxsumKg",
-		"units": "umol/kg",
-		"title": "",
-		"info": []
-	},
-	{
-		"aliases": ["oxsdOC_dT", "oxsdOC/dT"],
-		"name": "oxsdOCdT",
-		"units": "doc/dt",
-		"title": "",
-		"info": []
-	},
-	{
-		"aliases": ["iowOxML_L", "iowOxML/L"],
-		"name": "iowOxMLL",
-		"units": "ml/l",
-		"title": "Oxygen-Saturation-IOW",
-		"info": []
-	},
-	{
-		"aliases": ["oxsolML_L", "oxsolML/L"],
-		"name": "oxsolMLL",
-		"units": "ml/l",
-		"title": "Oxygen-Saturation-Garcia-Gordon",
-		"info": []
-	},
-	{
-		"aliases": ["oxsolMg_L", "oxsolMg/L"],
-		"name": "oxsolMgL",
-		"units": "mg/l",
-		"title": "Oxygen-Saturation-Garcia-Gordon",
-		"info": []
-	},
-	{
-		"aliases": ["oxsolum_Kg", "oxsolMm/Kg", "oxsolMm_Kg"],
-		"name": "oxsolumKg",
-		"units": "umol/kg",
-		"title": "Oxygen-Saturation-Garcia-Gordon",
-		"info": []
-	},
-	{
-		"aliases": ["oxsatML_L", "oxsatML/L"],
-		"name": "oxsatMLL",
-		"units": "ml/l",
-		"title": "Oxygen-Saturation-Weiss",
-		"info": []
-	},
-	{
-		"aliases": ["oxsatMg_L", "oxsatMg/L"],
-		"name": "oxsatMgL",
-		"units": "mg/l",
-		"title": "Oxygen-Saturation-Weiss",
-		"info": []
-	},
-	{
-		"aliases": ["oxsatum_Kg", "oxsatMm/Kg", "oxsatMm_Kg"],
-		"name": "oxsatumKg",
-		"units": "umol/kg",
-		"title": "Oxygen-Saturation-Weiss",
-		"info": []
-	},
-	{
-		"aliases": ["cdomflTC0", "cdomflTC1", "cdomflTCdiff"],
-		"name": null,
-		"units": "ppb QS",
-		"title": "CDOM",
-		"info": []
-	},
-	{
-		"aliases": ["chloroflTC0", "chloroflTC1", "chloroflTCdiff"],
-		"name": null,
-		"units": "ug/l",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": ["croilflTC0", "croilflTC1", "croilflTCdiff"],
-		"name": null,
-		"units": "ppb QS",
-		"title": "Crude-Oil",
-		"info": []
-	},
-	{
-		"aliases": ["flflTC0", "flflTC1", "flflTCdiff"],
-		"name": null,
-		"units": "ppb",
-		"title": "Fluorescein",
-		"info": []
-	},
-	{
-		"aliases": ["obrflTC0", "obrflTC1", "obrflTCdiff"],
-		"name": null,
-		"units": "ppb QS",
-		"title": "Optical-Brighteners",
-		"info": []
-	},
-	{
-		"aliases": ["phycyflTC0", "phycyflTC1", "phycyflTCdiff"],
-		"name": null,
-		"units": "RFU",
-		"title": "Phycocyanin",
-		"info": []
-	},
-	{
-		"aliases": ["phyeryflTC0", "phyeryflTC1", "phyeryflTCdiff"],
-		"name": null,
-		"units": "RFU",
-		"title": "Phycoerythrin",
-		"info": []
-	},
-	{
-		"aliases": ["rfuels0", "rfuels1", "rfuelsdiff"],
-		"name": null,
-		"units": "ppb NS",
-		"title": "Refined-Fuels",
-		"info": []
-	},
-	{
-		"aliases": ["rhodflTC0", "rhodflTC1", "rhodflTCdiff"],
-		"name": null,
-		"units": "ppb",
-		"title": "Rhodamine",
-		"info": []
-	},
-	{
-		"aliases": ["turbflTC0", "turbflTC1", "turbflTCdiff"],
-		"name": null,
-		"units": "NTU",
-		"title": "Turbidity",
-		"info": []
-	},
-	{
-		"aliases": ["chConctr", "naFluor", "product"],
-		"name": null,
-		"units": "",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": ["flC", "flC1", "flCdiff"],
-		"name": null,
-		"units": "ug/l",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flCM",
-		"units": "ug/l",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": ["flCUVA", "flCUVA1", "flCUVAdiff"],
-		"name": null,
-		"units": "ug/l",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": ["haardtC", "haardtP", "haardtY"],
-		"name": null,
-		"units": "",
-		"title": "Haardt",
-		"info": []
-	},
-	{
-		"aliases": ["flSP", "flSP1", "flSPdiff"],
-		"name": null,
-		"units": "",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flSPR",
-		"units": "",
-		"title": "Rhodamine",
-		"info": []
-	},
-	{
-		"aliases": ["flSPuv0", "flSPuv1", "flSPuvdiff"],
-		"name": null,
-		"units": "",
-		"title": "Ultraviolet",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flS",
-		"units": "",
-		"title": "Fluorescence",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flT",
-		"units": "",
-		"title": "Turner-10-005",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flTAu",
-		"units": "",
-		"title": "Turner-10-Au-005",
-		"info": []
-	},
-	{
-		"aliases": ["flSCC", "flSCC1", "flSCCdiff"],
-		"name": null,
-		"units": "RFU",
-		"title": "Turner-Scufa-Corrected",
-		"info": []
-	},
-	{
-		"aliases": ["flScufa", "flScufa1", "flScufadiff"],
-		"name": null,
-		"units": "",
-		"title": "Turner-Scufa",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "wetChAbs",
-		"units": "1/m",
-		"title": "Wetlabs-AC3",
-		"info": []
-	},
-	{
-		"aliases": [
-			"wetCDOM",
-			"wetCDOM1",
-			"wetCDOM2",
-			"wetCDOM3",
-			"wetCDOM4",
-			"wetCDOM5",
-			"wetCDOMdiff"
-		],
-		"name": null,
-		"units": "mg/m^3",
-		"title": "Wetlabs-CDOM",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "wetChConc",
-		"units": "mg/m^3",
-		"title": "Wetlabs-Chlorophyll",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flECOVolt",
-		"units": "",
-		"title": "Chlorophyll-a",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["flECO-AFL", "flECO-AFL1", "flECO-AFL2", "flECO-AFL3", "flECO-AFL4", "flECO-AFL5"],
-		"name": "flECOAFL",
-		"units": "mg/m^3",
-		"title": "Chlorophyll-a",
-		"info": []
-	},
+  {
+    "aliases": [
+      "sbeox0ML_L",
+      "sbeox0ML/L",
+      "sbeox0mL_L",
+      "sbeox1ML/L",
+      "sbeox1ML/L_1",
+      "sbeox1ML_L_1",
+      "sbeox1mL_L"
+    ],
+    "name": "sbeoxMLL",
+    "units": "mL/L",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": [
+      "sbeox0Mg_L",
+      "sbeox0Mg/L",
+      "sbeox0mg_L",
+      "sbeox1Mg/L",
+      "sbeox1Mg/L_1",
+      "sbeox1Mg_L_1",
+      "sbeox1mg_L"
+    ],
+    "name": "sbeoxMgL",
+    "units": "mg/L",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": ["sbeox0PS", "sbeox1PS", "sbeox1PS_1"],
+    "name": "sbeoxPS",
+    "units": "% saturation",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": [
+      "sbeox0um_kg",
+      "sbeox0Mm/Kg",
+      "sbeox0mum_kg",
+      "sbeox1Mm/Kg",
+      "sbeox1Mm/Kg_1",
+      "sbeox1Mm_Kg_1",
+      "sbeox1mum_kg",
+      "sbeox1um_kg"
+    ],
+    "name": "sbeoxumKg",
+    "units": "umol/kg",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": [
+      "sbeox0um_L",
+      "sbeox0Mm/L",
+      "sbeox0mum_L",
+      "sbeox1Mm/L",
+      "sbeox1Mm/L_1",
+      "sbeox1mum_L",
+      "sbeox1um_L"
+    ],
+    "name": "sbeoxumL",
+    "units": "umol/L",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": ["sbeox0dOV_dT", "sbeox0dOV/dT", "sbeox1dOV/dT", "sbeox1dOV_dT"],
+    "name": "sbeoxdOVdT",
+    "units": "V/s",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": ["sbeox0ML_Ldiff", "sbeox0ML/Ldiff"],
+    "name": "sbeoxMLLdiff",
+    "units": "ml/l",
+    "title": "Oxygen",
+    "info": ["Difference", "SBE43"]
+  },
+  {
+    "aliases": ["sbeox0Mg_Ldiff", "sbeox0Mg/Ldiff"],
+    "name": "sbeoxMgLdiff",
+    "units": "mg/l",
+    "title": "Oxygen",
+    "info": ["Difference", "SBE43"]
+  },
+  {
+    "aliases": ["sbeox0PSdiff"],
+    "name": "sbeoxPSdiff",
+    "units": "% saturation",
+    "title": "Oxygen",
+    "info": ["Difference", "SBE43"]
+  },
+  {
+    "aliases": ["sbeox0Mm_Kgdiff", "sbeox0Mm/Kgdiff"],
+    "name": "sbeoxMmKgdiff",
+    "units": "umol/kg",
+    "title": "Oxygen",
+    "info": ["Difference", "SBE43"]
+  },
+  {
+    "aliases": ["sbeox0Mm_Ldiff", "sbeox0Mm/Ldiff"],
+    "name": "sbeoxMmLdiff",
+    "units": "umol/l",
+    "title": "Oxygen",
+    "info": ["Difference", "SBE43"]
+  },
+  {
+    "aliases": ["sbeoxpd1"],
+    "name": "sbeoxpd",
+    "units": "usec",
+    "title": "Oxygen",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["sbeoxpdv1"],
+    "name": "sbeoxpdv",
+    "units": "V",
+    "title": "Oxygen",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["sbeoxtv1"],
+    "name": "sbeoxtv",
+    "units": "V",
+    "title": "Oxygen Temperature",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["sbeoxTC1"],
+    "name": "sbeoxTC",
+    "units": "deg C",
+    "title": "Oxygen Temperature",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["sbeoxTF1"],
+    "name": "sbeoxTF",
+    "units": "deg F",
+    "title": "Oxygen Temperature",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["sbeopoxML_L", "sbeopoxML/L", "sbeopoxML/L1", "sbeopoxML_L1"],
+    "name": "sbeopoxMLL",
+    "units": "ml/l",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": ["sbeopoxMg_L", "sbeopoxMg/L", "sbeopoxMg/L1", "sbeopoxMg_L1"],
+    "name": "sbeopoxMgL",
+    "units": "mg/l",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": ["sbeopoxPS1"],
+    "name": "sbeopoxPS",
+    "units": "% saturation",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": [
+      "sbeopoxum_Kg",
+      "sbeopoxMm/Kg",
+      "sbeopoxMm_Kg",
+      "SbeopoxMm/Kg1",
+      "SbeopoxMm_Kg1",
+      "sbeopoxum_Kg1"
+    ],
+    "name": "sbeopoxumKg",
+    "units": "umol/kg",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": [
+      "sbeopoxum_L",
+      "sbeopoxMm/L",
+      "sbeopoxMm_L",
+      "SbeopoxMm_L1",
+      "sbeopoxMm/L1",
+      "sbeopoxMm_L1",
+      "sbeopoxum_L1"
+    ],
+    "name": "sbeopoxumL",
+    "units": "umol/l",
+    "title": "Oxygen",
+    "info": []
+  },
+  {
+    "aliases": ["opoxML_L", "opoxML/L"],
+    "name": "opoxMLL",
+    "units": "ml/l",
+    "title": "Optode-Aanderaa",
+    "info": []
+  },
+  {
+    "aliases": ["opoxMg_L", "opoxMg/L"],
+    "name": "opoxMgL",
+    "units": "mg/l",
+    "title": "Optode-Aanderaa",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "opoxPS",
+    "units": "% saturation",
+    "title": "Optode-Aanderaa",
+    "info": []
+  },
+  {
+    "aliases": ["opoxum_L", "opoxMm/L", "opoxMm_L"],
+    "name": "opoxumL",
+    "units": "umol/l",
+    "title": "Optode-Aanderaa",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxC",
+    "units": "uA",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxsC",
+    "units": "uA",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxTC",
+    "units": "deg C",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxTF",
+    "units": "deg F",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxsTC",
+    "units": "deg C",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxsTF",
+    "units": "deg F",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxML_L", "oxML/L"],
+    "name": "oxMLL",
+    "units": "ml/l",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxMg_L", "oxMg/L"],
+    "name": "oxMgL",
+    "units": "mg/l",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxPS",
+    "units": "% saturation",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxMm/Kg"],
+    "name": "oxumKg",
+    "units": "umol/kg",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxdOC_dT", "oxdOC/dT"],
+    "name": "oxdOCdT",
+    "units": "doc/dt",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxsML_L", "oxsML/L"],
+    "name": "oxsMLL",
+    "units": "ml/l",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxsMg_L", "oxsMg/L"],
+    "name": "oxsMgL",
+    "units": "mg/l",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "oxsPS",
+    "units": "% saturation",
+    "title": "Beckman-YSI",
+    "info": []
+  },
+  {
+    "aliases": ["oxsMm/Kg", "oxsMm_Kg"],
+    "name": "oxsumKg",
+    "units": "umol/kg",
+    "title": "",
+    "info": []
+  },
+  {
+    "aliases": ["oxsdOC_dT", "oxsdOC/dT"],
+    "name": "oxsdOCdT",
+    "units": "doc/dt",
+    "title": "",
+    "info": []
+  },
+  {
+    "aliases": ["iowOxML_L", "iowOxML/L"],
+    "name": "iowOxMLL",
+    "units": "ml/l",
+    "title": "Oxygen-Saturation-IOW",
+    "info": []
+  },
+  {
+    "aliases": ["oxsolML_L", "oxsolML/L"],
+    "name": "oxsolMLL",
+    "units": "ml/l",
+    "title": "Oxygen-Saturation-Garcia-Gordon",
+    "info": []
+  },
+  {
+    "aliases": ["oxsolMg_L", "oxsolMg/L"],
+    "name": "oxsolMgL",
+    "units": "mg/l",
+    "title": "Oxygen-Saturation-Garcia-Gordon",
+    "info": []
+  },
+  {
+    "aliases": ["oxsolum_Kg", "oxsolMm/Kg", "oxsolMm_Kg"],
+    "name": "oxsolumKg",
+    "units": "umol/kg",
+    "title": "Oxygen-Saturation-Garcia-Gordon",
+    "info": []
+  },
+  {
+    "aliases": ["oxsatML_L", "oxsatML/L"],
+    "name": "oxsatMLL",
+    "units": "ml/l",
+    "title": "Oxygen-Saturation-Weiss",
+    "info": []
+  },
+  {
+    "aliases": ["oxsatMg_L", "oxsatMg/L"],
+    "name": "oxsatMgL",
+    "units": "mg/l",
+    "title": "Oxygen-Saturation-Weiss",
+    "info": []
+  },
+  {
+    "aliases": ["oxsatum_Kg", "oxsatMm/Kg", "oxsatMm_Kg"],
+    "name": "oxsatumKg",
+    "units": "umol/kg",
+    "title": "Oxygen-Saturation-Weiss",
+    "info": []
+  },
+  {
+    "aliases": ["cdomflTC0", "cdomflTC1", "cdomflTCdiff"],
+    "name": null,
+    "units": "ppb QS",
+    "title": "CDOM",
+    "info": []
+  },
+  {
+    "aliases": ["chloroflTC0", "chloroflTC1", "chloroflTCdiff"],
+    "name": null,
+    "units": "ug/l",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": ["croilflTC0", "croilflTC1", "croilflTCdiff"],
+    "name": null,
+    "units": "ppb QS",
+    "title": "Crude-Oil",
+    "info": []
+  },
+  {
+    "aliases": ["flflTC0", "flflTC1", "flflTCdiff"],
+    "name": null,
+    "units": "ppb",
+    "title": "Fluorescein",
+    "info": []
+  },
+  {
+    "aliases": ["obrflTC0", "obrflTC1", "obrflTCdiff"],
+    "name": null,
+    "units": "ppb QS",
+    "title": "Optical-Brighteners",
+    "info": []
+  },
+  {
+    "aliases": ["phycyflTC0", "phycyflTC1", "phycyflTCdiff"],
+    "name": null,
+    "units": "RFU",
+    "title": "Phycocyanin",
+    "info": []
+  },
+  {
+    "aliases": ["phyeryflTC0", "phyeryflTC1", "phyeryflTCdiff"],
+    "name": null,
+    "units": "RFU",
+    "title": "Phycoerythrin",
+    "info": []
+  },
+  {
+    "aliases": ["rfuels0", "rfuels1", "rfuelsdiff"],
+    "name": null,
+    "units": "ppb NS",
+    "title": "Refined-Fuels",
+    "info": []
+  },
+  {
+    "aliases": ["rhodflTC0", "rhodflTC1", "rhodflTCdiff"],
+    "name": null,
+    "units": "ppb",
+    "title": "Rhodamine",
+    "info": []
+  },
+  {
+    "aliases": ["turbflTC0", "turbflTC1", "turbflTCdiff"],
+    "name": null,
+    "units": "NTU",
+    "title": "Turbidity",
+    "info": []
+  },
+  {
+    "aliases": ["chConctr", "naFluor", "product"],
+    "name": null,
+    "units": "",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": ["flC", "flC1", "flCdiff"],
+    "name": null,
+    "units": "ug/l",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flCM",
+    "units": "ug/l",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": ["flCUVA", "flCUVA1", "flCUVAdiff"],
+    "name": null,
+    "units": "ug/l",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": ["haardtC", "haardtP", "haardtY"],
+    "name": null,
+    "units": "",
+    "title": "Haardt",
+    "info": []
+  },
+  {
+    "aliases": ["flSP", "flSP1", "flSPdiff"],
+    "name": null,
+    "units": "",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flSPR",
+    "units": "",
+    "title": "Rhodamine",
+    "info": []
+  },
+  {
+    "aliases": ["flSPuv0", "flSPuv1", "flSPuvdiff"],
+    "name": null,
+    "units": "",
+    "title": "Ultraviolet",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flS",
+    "units": "",
+    "title": "Fluorescence",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flT",
+    "units": "",
+    "title": "Turner-10-005",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flTAu",
+    "units": "",
+    "title": "Turner-10-Au-005",
+    "info": []
+  },
+  {
+    "aliases": ["flSCC", "flSCC1", "flSCCdiff"],
+    "name": null,
+    "units": "RFU",
+    "title": "Turner-Scufa-Corrected",
+    "info": []
+  },
+  {
+    "aliases": ["flScufa", "flScufa1", "flScufadiff"],
+    "name": null,
+    "units": "",
+    "title": "Turner-Scufa",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "wetChAbs",
+    "units": "1/m",
+    "title": "Wetlabs-AC3",
+    "info": []
+  },
+  {
+    "aliases": [
+      "wetCDOM",
+      "wetCDOM1",
+      "wetCDOM2",
+      "wetCDOM3",
+      "wetCDOM4",
+      "wetCDOM5",
+      "wetCDOMdiff"
+    ],
+    "name": null,
+    "units": "mg/m^3",
+    "title": "Wetlabs-CDOM",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "wetChConc",
+    "units": "mg/m^3",
+    "title": "Wetlabs-Chlorophyll",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flECOVolt",
+    "units": "",
+    "title": "Chlorophyll-a",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [
+      "flECO-AFL",
+      "flECO-AFL1",
+      "flECO-AFL2",
+      "flECO-AFL3",
+      "flECO-AFL4",
+      "flECO-AFL5"
+    ],
+    "name": "flECOAFL",
+    "units": "mg/m^3",
+    "title": "Chlorophyll-a",
+    "info": []
+  },
 
-	{
-		"aliases": ["flECO-AFLdiff"],
-		"name": "flECO_AFLdiff",
-		"units": "mg/m^3",
-		"title": "Chlorophyll-a",
-		"info": []
-	},
-	{
-		"aliases": ["flWETSeaOWLchl0", "flWETSeaOWLchl1"],
-		"name": "flWETSeaOWLchl",
-		"units": "?g/l",
-		"title": "Wetlabs-Fluorometer",
-		"info": []
-	},
-	{
-		"aliases": ["flWETSeaOWLfdom0", "flWETSeaOWLfdom1"],
-		"name": "flWETSeaOWLfdom",
-		"units": "?g/l",
-		"title": "Wetlabs-FDOM",
-		"info": []
-	},
-	{
-		"aliases": ["wetStar1", "wetStar2", "wetStar3", "wetStar4", "wetStar5"],
-		"name": "wetStar",
-		"units": "mg/m^3",
-		"title": "Wetlabs-Wetstar",
-		"info": []
-	},
-	{
-		"aliases": ["obs1"],
-		"name": "obs",
-		"units": "NTU",
-		"title": "Backscatter",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "nephc",
-		"units": "FTU",
-		"title": "Nephelometer",
-		"info": []
-	},
-	{
-		"aliases": ["obs3+", "obs3+1", "obs3plus1"],
-		"name": "obs3plus",
-		"units": "NTU",
-		"title": "Obs3+",
-		"info": []
-	},
+  {
+    "aliases": ["flECO-AFLdiff"],
+    "name": "flECO_AFLdiff",
+    "units": "mg/m^3",
+    "title": "Chlorophyll-a",
+    "info": []
+  },
+  {
+    "aliases": ["flWETSeaOWLchl0", "flWETSeaOWLchl1"],
+    "name": "flWETSeaOWLchl",
+    "units": "?g/l",
+    "title": "Wetlabs-Fluorometer",
+    "info": []
+  },
+  {
+    "aliases": ["flWETSeaOWLfdom0", "flWETSeaOWLfdom1"],
+    "name": "flWETSeaOWLfdom",
+    "units": "?g/l",
+    "title": "Wetlabs-FDOM",
+    "info": []
+  },
+  {
+    "aliases": ["wetStar1", "wetStar2", "wetStar3", "wetStar4", "wetStar5"],
+    "name": "wetStar",
+    "units": "mg/m^3",
+    "title": "Wetlabs-Wetstar",
+    "info": []
+  },
+  {
+    "aliases": ["obs1"],
+    "name": "obs",
+    "units": "NTU",
+    "title": "Backscatter",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "nephc",
+    "units": "FTU",
+    "title": "Nephelometer",
+    "info": []
+  },
+  {
+    "aliases": ["obs3+", "obs3+1", "obs3plus1"],
+    "name": "obs3plus",
+    "units": "NTU",
+    "title": "Obs3+",
+    "info": []
+  },
 
-	{
-		"aliases": ["obs3+diff"],
-		"name": "obs3plusdiff",
-		"units": "NTU",
-		"title": "Obs3+diff",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "haardtT",
-		"units": "",
-		"title": "Haardt",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "diff",
-		"units": "",
-		"title": "Ifremer",
-		"info": []
-	},
-	{
-		"aliases": ["stLs6000", "stLs60001", "stLs6000diff"],
-		"name": null,
-		"units": "",
-		"title": "Seatech-LS6000",
-		"info": []
-	},
-	{
-		"aliases": ["obsscufa", "obsscufa1", "obsscufadiff"],
-		"name": null,
-		"units": "",
-		"title": "Turner-Scufa",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "betaECO",
-		"units": "m^-1 * sr^-1",
-		"title": "β",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "betaECOVolt",
-		"units": "",
-		"title": "backscatter",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["wl0", "wl1", "wl2", "wl3", "wl4", "wl5"],
-		"name": "wl",
-		"units": "Counts",
-		"title": "Wetlabs-Raw-Counts",
-		"info": []
-	},
-	{
-		"aliases": ["seaTurbMtr1"],
-		"name": "seaTurbMtr",
-		"units": "FTU",
-		"title": "Turbidity",
-		"info": []
-	},
-	{
-		"aliases": ["turbWETbb0", "turbWETbb1", "turbWETbb2", "turbWETbb3", "turbWETbb4", "turbWETbb5"],
-		"name": "turbWETbb",
-		"units": "m^-1/sr",
-		"title": "Wetlabs-ECO-BB",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "turbWETVolt",
-		"units": "",
-		"title": "Turbidity",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [
-			"turbWETntu0",
-			"turbWETntu1",
-			"turbWETntu2",
-			"turbWETntu3",
-			"turbWETntu4",
-			"turbWETntu5"
-		],
-		"name": "turbWETntu",
-		"units": "NTU",
-		"title": "Turbidity",
-		"info": []
-	},
-	{
-		"aliases": ["turbWETSeaOWLbb0", "turbWETSeaOWLbb1", "turbWETSeaOWLbbdiff"],
-		"name": "turbWETSeaOWLbb",
-		"units": "m^-1/sr",
-		"title": "Wetlabs-Seaowl",
-		"info": []
-	},
-	{
-		"aliases": ["bat1"],
-		"name": "bat",
-		"units": "1/m",
-		"title": "Beam-Attenuation",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "wetBAttn",
-		"units": "1/m",
-		"title": "Beam-Transmission",
-		"info": []
-	},
-	{
-		"aliases": ["CStarAt0", "CStarAt1", "CStarAt2", "CStarAt3", "CStarAt4", "CStarAt5"],
-		"name": "CStarAt",
-		"units": "1/m",
-		"title": "Beam-Attenuation",
-		"info": []
-	},
-	{
-		"aliases": ["xmiss1"],
-		"name": "xmiss",
-		"units": "%",
-		"title": "Beam-Transmission",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "wetBTrans",
-		"units": "%",
-		"title": "Beam-Transmission",
-		"info": []
-	},
-	{
-		"aliases": ["CStarTr0", "CStarTr1", "CStarTr2", "CStarTr3", "CStarTr4", "CStarTr5"],
-		"name": "CStarTr",
-		"units": "%",
-		"title": "Beam-Transmission",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "CStarV",
-		"units": "V",
-		"title": "CStar-Voltage",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "lisstBC",
-		"units": "1/m",
-		"title": "Lisst",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "lisstOT",
-		"units": "%",
-		"title": "Lisst",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "lisstMD",
-		"units": "u",
-		"title": "Lisst",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "lisstTVC",
-		"units": "ul/l",
-		"title": "Lisst",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "parVolt",
-		"units": "",
-		"title": "PAR",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "sparVolt",
-		"units": "",
-		"title": "SPAR",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "cpar",
-		"units": "%",
-		"title": "PAR",
-		"info": []
-	},
-	{
-		"aliases": ["par1"],
-		"name": "par",
-		"units": "",
-		"title": "PAR",
-		"info": []
-	},
-	{
-		"aliases": ["par_log", "par/log"],
-		"name": "parlog",
-		"units": "umol photons * m^-2 * s^-1",
-		"title": "PAR",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "spar",
-		"units": "umol photons * m^-2 * s^-1",
-		"title": "SPAR",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "meth",
-		"units": "umol/l",
-		"title": "Methane",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "methT",
-		"units": "deg C",
-		"title": "Methane",
-		"info": []
-	},
-	{
-		"aliases": ["n2satML_L", "n2satML/L"],
-		"name": "n2satMLL",
-		"units": "ml/l",
-		"title": "Nitrogen",
-		"info": []
-	},
-	{
-		"aliases": ["n2satMg_L", "n2satMg/L"],
-		"name": "n2satMgL",
-		"units": "mg/l",
-		"title": "Nitrogen",
-		"info": []
-	},
-	{
-		"aliases": ["n2satum_kg", "n2satumol/kg", "n2satumol_kg"],
-		"name": "n2satumkg",
-		"units": "umol/kg",
-		"title": "Nitrogen",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "orp",
-		"units": "mV",
-		"title": "Oxidation-Reduction-Potential",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "ph",
-		"units": "",
-		"title": "pH",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "pHVolt",
-		"units": "",
-		"title": "pH",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "phInt",
-		"units": "",
-		"title": "pH Internal",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "phExt",
-		"units": "",
-		"title": "pH External",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "phIntVolt",
-		"units": "volts",
-		"title": "pH Internal Raw Voltage",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "phExtVolt",
-		"units": "volts",
-		"title": "pH External Raw Voltage",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "phTemperature",
-		"units": "deg C",
-		"title": "pH Reference Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "phTemperatureVolt",
-		"units": "volts",
-		"title": "pH Reference Temperature Raw Voltage",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "phTemperatureExternal",
-		"units": "deg C",
-		"title": "pH Reference External Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "phTemperatureExternalVolt",
-		"units": "volts",
-		"title": "pH Reference External Temperature Raw Voltage",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "phTemperatureInternal",
-		"units": "deg C",
-		"title": "pH Reference Internal Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "phTemperatureInternalVolt",
-		"units": "volts",
-		"title": "pH Reference Internal Temperature Raw Voltage",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "vk",
-		"units": "volts",
-		"title": "VK Counterelectrode Voltage",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "ib",
-		"units": "nano amps",
-		"title": "IB ISFET Body Current",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "ik",
-		"units": "nano amps",
-		"title": "IK Counterelectrode current",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "internalTemperatureCelsius",
-		"units": "deg C",
-		"title": "Internal Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "internalTemperatureCounts",
-		"units": "counts",
-		"title": "Internal Temperature",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "internalRelativeHumidity",
-		"units": "%",
-		"title": "Internal Relative Humidity",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "internalRelativeHumidityCounts",
-		"units": "counts",
-		"title": "Internal Relative Humidity",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "zaps",
-		"units": "nmol",
-		"title": "Zaps",
-		"info": []
-	},
-	{
-		"aliases": ["user", "user1", "user2", "user3", "user4", "user5"],
-		"name": null,
-		"units": "",
-		"title": "User-Defined-Variable",
-		"info": []
-	},
-	{
-		"aliases": ["upoly0", "upoly1", "upoly2", "upoly3", "upoly4", "upoly5"],
-		"name": "upoly",
-		"units": "",
-		"title": "User-Defined-Polynomial",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "polyVolt",
-		"units": "",
-		"title": "User-Defined-Polynomial",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": ["uexpo0", "uexpo1", "uexpo2", "uexpo3", "uexpo4", "uexpo5"],
-		"name": "uexpo",
-		"units": "",
-		"title": "User-Defined-Exponential",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "expoVolt",
-		"units": "",
-		"title": "User-Defined-Exponential",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "uequation",
-		"units": "",
-		"title": "User-Defined-Equation",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "uequationVolt",
-		"units": "",
-		"title": "User-Defined-Equation",
-		"info": ["Raw"]
-	},
-	{
-		"aliases": [],
-		"name": "altM",
-		"units": "m",
-		"title": "Altimeter",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "altF",
-		"units": "ft",
-		"title": "Altimeter",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "altV",
-		"units": "volts",
-		"title": "Altimeter",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "bct",
-		"units": "",
-		"title": "Bottom-Contact",
-		"info": []
-	},
-	{
-		"aliases": ["bpos", "HBBotCls", "nbf", "newpos"],
-		"name": null,
-		"units": "",
-		"title": "Water-Sampler",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "pumps",
-		"units": "",
-		"title": "Pumps",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "nbytes",
-		"units": "",
-		"title": "Byte-Count",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "modError",
-		"units": "",
-		"title": "Modulo-Error-Count",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "mod",
-		"units": "",
-		"title": "Modulo-Word",
-		"info": [],
-		"format": "%s"
-	},
-	{
-		"aliases": [],
-		"name": "scan",
-		"units": "",
-		"title": "Scan-Count",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "nbin",
-		"units": "",
-		"title": "Scan-Per-Bin",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_saA0", "absoluteSalinity"],
-		"name": "gswsa",
-		"units": "g/kg",
-		"title": "Absolute Salinity",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_deltasaA0", "absoluteSalinityAnomaly"],
-		"name": "gswdeltasa",
-		"units": "g/kg",
-		"title": "Absolute Salinity Anomaly",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_adlr0A", "adiabaticLapseRate", "gsw_adlrA0"],
-		"name": "gswadlr",
-		"units": "K/Pa",
-		"title": "Adiabatic Lapse Rate",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_ctA0", "conservativeTemperature"],
-		"name": "gswct",
-		"units": "deg C",
-		"title": "Conservative Temperature",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["gsw_ctfA0", "conservativeTemperatureFreezing"],
-		"name": "gswctf",
-		"units": "deg C",
-		"title": "Conservative Temperature Freezing",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["gsw_densityA0"],
-		"name": "gswdensity",
-		"units": "kg/m^3",
-		"title": "Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_sigma0A0"],
-		"name": "gswsigma0",
-		"units": "sigma-0, kg/m^3",
-		"title": "Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_sigma1A0"],
-		"name": "gswsigma1",
-		"units": "sigma-1, kg/m^3",
-		"title": "Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_sigma2A0"],
-		"name": "gswsigma2",
-		"units": "sigma-2, kg/m^3",
-		"title": "Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_sigma3A0"],
-		"name": "gswsigma3",
-		"units": "sigma-3, kg/m^3",
-		"title": "Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_sigma4A0"],
-		"name": "gswsigma4",
-		"units": "sigma-4, kg/m^3",
-		"title": "Density",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_dynenthA0", "dynamicEnthalpy"],
-		"name": "gswdynenth",
-		"units": "J/kg",
-		"title": "Dynamic Enthalpy",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_enthalpyA0", "enthalpy"],
-		"name": "gswenthalpy",
-		"units": "J/kg",
-		"title": "Enthalpy",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_entropyA0", "entropy"],
-		"name": "gswentropy",
-		"units": "J/kg/K",
-		"title": "Entropy",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_gravA", "gravity", "gsw_gravA0"],
-		"name": "gswgrav",
-		"units": "m/s^2",
-		"title": "Gravity",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_ieA0", "internalEnergy"],
-		"name": "gswie",
-		"units": "J/kg",
-		"title": "Internal Energy",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_icA0", "isentropicCompressibility"],
-		"name": "gswic",
-		"units": "1/Pa",
-		"title": "Isentropic Compressibility",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_lheA0", "latentHeatEvaporation"],
-		"name": "gswlhe",
-		"units": "J/kg",
-		"title": "Latent Heat Of Evaporation",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_lhmA0", "latentHeatMelting"],
-		"name": "gswlhm",
-		"units": "J/kg",
-		"title": "Latent Heat Of Melting",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_ptA0", "potentialTemperature"],
-		"name": "gswpt",
-		"units": "deg C",
-		"title": "Potential Temperature",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["gsw_sstarA0", "preformedSalinity"],
-		"name": "gswsstar",
-		"units": "g/kg",
-		"title": "Preformed Salinity",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_srA0", "referenceSalinity"],
-		"name": "gswsr",
-		"units": "g/kg",
-		"title": "Reference Salinity",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_betaA0", "salineContractionCoefficient"],
-		"name": "gswbeta",
-		"units": "kg/g",
-		"title": "Saline Contraction Coefficient",
-		"info": []
-	},
-	{
-		"aliases": ["gsw_ssA0", "soundSpeed"],
-		"name": "gswss",
-		"units": "m/s",
-		"title": "Sound Speed",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_specvolA0", "specificVolume"],
-		"name": "gswspecvol",
-		"units": "m^3/kg",
-		"title": "Specific Volume",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_svolanomA0", "specificVolumeAnomaly"],
-		"name": "gswsvolanom",
-		"units": "m^3/kg",
-		"title": "Specific Volume Anomaly",
-		"info": ["TEOS-10"]
-	},
-	{
-		"aliases": ["gsw_tfA0", "temperatureFreezing"],
-		"name": "gswtf",
-		"units": "deg C",
-		"title": "Temperature Freezing",
-		"info": ["ITS-90"]
-	},
-	{
-		"aliases": ["gsw_alphaA0", "thermalExpansionCoefficient"],
-		"name": "gswalpha",
-		"units": "1/K",
-		"title": "Thermal Expansion Coefficient",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "SUNAuM",
-		"units": "μM NO3",
-		"title": "Nitrate",
-		"info": []
-	},
-	{
-		"aliases": ["SUNAmgN/L"],
-		"name": "SUNAmgNL",
-		"units": "mgN/L",
-		"title": "Nitrogen",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "SUNAV",
-		"units": "V",
-		"title": "SUNA Raw Voltage",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering880", "ECOvoltageBackscattering880"],
-		"name": "ECObackscattering880",
-		"units": "",
-		"title": "ECO Backscattering 880",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering870", "ECOvoltageBackscattering870"],
-		"name": "ECObackscattering870",
-		"units": "",
-		"title": "ECO Backscattering 870",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering780", "ECOvoltageBackscattering780"],
-		"name": "ECObackscattering780",
-		"units": "",
-		"title": "ECO Backscattering 780",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering770", "ECOvoltageBackscattering770"],
-		"name": "ECObackscattering770",
-		"units": "",
-		"title": "ECO Backscattering 770",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering720", "ECOvoltageBackscattering720"],
-		"name": "ECObackscattering720",
-		"units": "",
-		"title": "ECO Backscattering 720",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering715", "ECOvoltageBackscattering715"],
-		"name": "ECObackscattering715",
-		"units": "",
-		"title": "ECO Backscattering 715",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering700", "ECOvoltageBackscattering700"],
-		"name": "ECObackscattering700",
-		"units": "",
-		"title": "ECO Backscattering 700",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering676", "ECOvoltageBackscattering676"],
-		"name": "ECObackscattering676",
-		"units": "",
-		"title": "ECO Backscattering 676",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering650", "ECOvoltageBackscattering650"],
-		"name": "ECObackscattering650",
-		"units": "",
-		"title": "ECO Backscattering 650",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering630", "ECOvoltageBackscattering630"],
-		"name": "ECObackscattering630",
-		"units": "",
-		"title": "ECO Backscattering 630",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering595", "ECOvoltageBackscattering595"],
-		"name": "ECObackscattering595",
-		"units": "",
-		"title": "ECO Backscattering 595",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering532", "ECOvoltageBackscattering532"],
-		"name": "ECObackscattering532",
-		"units": "",
-		"title": "ECO Backscattering 532",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering530", "ECOvoltageBackscattering530"],
-		"name": "ECObackscattering530",
-		"units": "",
-		"title": "ECO Backscattering 530",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering510", "ECOvoltageBackscattering510"],
-		"name": "ECObackscattering510",
-		"units": "",
-		"title": "ECO Backscattering 510",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering488", "ECOvoltageBackscattering488"],
-		"name": "ECObackscattering488",
-		"units": "",
-		"title": "ECO Backscattering 488",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering470", "ECOvoltageBackscattering470"],
-		"name": "ECObackscattering470",
-		"units": "",
-		"title": "ECO Backscattering 470",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering440", "ECOvoltageBackscattering440"],
-		"name": "ECObackscattering440",
-		"units": "",
-		"title": "ECO Backscattering 440",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialBackscattering412", "ECOvoltageBackscattering412"],
-		"name": "ECObackscattering412",
-		"units": "",
-		"title": "ECO Backscattering 412",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialFDOM", "ECOvoltageFDOM"],
-		"name": "ECOFDOM",
-		"units": "",
-		"title": "ECO FDOM",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialFLUR", "ECOvoltageFLUR"],
-		"name": "ECOFLUR",
-		"units": "",
-		"title": "ECO FLUR",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialFLRH", "ECOvoltageFLRH"],
-		"name": "ECOFLRH",
-		"units": "",
-		"title": "ECO FLRH",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialFLPE", "ECOvoltageFLPE"],
-		"name": "ECOFLPE",
-		"units": "",
-		"title": "ECO FLPE",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialFLPC", "ECOvoltageFLPC"],
-		"name": "ECOFLPC",
-		"units": "",
-		"title": "ECO FLPC",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialCHL435", "ECOvoltageCHL435"],
-		"name": "ECOCHL435",
-		"units": "",
-		"title": "ECO CHL-435",
-		"info": []
-	},
-	{
-		"aliases": ["ECOserialCHL470", "ECOvoltageCHL470"],
-		"name": "ECOCHL470",
-		"units": "",
-		"title": "ECO CHL-470",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "SBE911ConfirmStatus",
-		"units": "",
-		"title": "G.O. 1015 water sampler interface confirm signal or manual pump control signal",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "SBE911ModemStatus",
-		"units": "",
-		"title": "CTD modem carrier sensed",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "flag",
-		"units": "",
-		"title": "Flag",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "errorFlag",
-		"units": "",
-		"title": "Error Flag",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "scanId",
-		"units": "",
-		"title": "Scan ID",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "castId",
-		"units": "",
-		"title": "Cast ID",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "bottleId",
-		"units": "",
-		"title": "Bottle Position",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "bottleVerification",
-		"units": "",
-		"title": "Bottle Verification",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "rawScan",
-		"units": "",
-		"title": "Raw Scan",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "marked",
-		"units": "",
-		"title": "Marked",
-		"info": []
-	},
-	{
-		"aliases": [],
-		"name": "metadata",
-		"units": "",
-		"title": "Metadata",
-		"info": []
-	}
+  {
+    "aliases": ["obs3+diff"],
+    "name": "obs3plusdiff",
+    "units": "NTU",
+    "title": "Obs3+diff",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "haardtT",
+    "units": "",
+    "title": "Haardt",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "diff",
+    "units": "",
+    "title": "Ifremer",
+    "info": []
+  },
+  {
+    "aliases": ["stLs6000", "stLs60001", "stLs6000diff"],
+    "name": null,
+    "units": "",
+    "title": "Seatech-LS6000",
+    "info": []
+  },
+  {
+    "aliases": ["obsscufa", "obsscufa1", "obsscufadiff"],
+    "name": null,
+    "units": "",
+    "title": "Turner-Scufa",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "betaECO",
+    "units": "m^-1 * sr^-1",
+    "title": "β",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "betaECOVolt",
+    "units": "",
+    "title": "backscatter",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["wl0", "wl1", "wl2", "wl3", "wl4", "wl5"],
+    "name": "wl",
+    "units": "Counts",
+    "title": "Wetlabs-Raw-Counts",
+    "info": []
+  },
+  {
+    "aliases": ["seaTurbMtr1"],
+    "name": "seaTurbMtr",
+    "units": "FTU",
+    "title": "Turbidity",
+    "info": []
+  },
+  {
+    "aliases": [
+      "turbWETbb0",
+      "turbWETbb1",
+      "turbWETbb2",
+      "turbWETbb3",
+      "turbWETbb4",
+      "turbWETbb5"
+    ],
+    "name": "turbWETbb",
+    "units": "m^-1/sr",
+    "title": "Wetlabs-ECO-BB",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "turbWETVolt",
+    "units": "",
+    "title": "Turbidity",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [
+      "turbWETntu0",
+      "turbWETntu1",
+      "turbWETntu2",
+      "turbWETntu3",
+      "turbWETntu4",
+      "turbWETntu5"
+    ],
+    "name": "turbWETntu",
+    "units": "NTU",
+    "title": "Turbidity",
+    "info": []
+  },
+  {
+    "aliases": ["turbWETSeaOWLbb0", "turbWETSeaOWLbb1", "turbWETSeaOWLbbdiff"],
+    "name": "turbWETSeaOWLbb",
+    "units": "m^-1/sr",
+    "title": "Wetlabs-Seaowl",
+    "info": []
+  },
+  {
+    "aliases": ["bat1"],
+    "name": "bat",
+    "units": "1/m",
+    "title": "Beam-Attenuation",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "wetBAttn",
+    "units": "1/m",
+    "title": "Beam-Transmission",
+    "info": []
+  },
+  {
+    "aliases": [
+      "CStarAt0",
+      "CStarAt1",
+      "CStarAt2",
+      "CStarAt3",
+      "CStarAt4",
+      "CStarAt5"
+    ],
+    "name": "CStarAt",
+    "units": "1/m",
+    "title": "Beam-Attenuation",
+    "info": []
+  },
+  {
+    "aliases": ["xmiss1"],
+    "name": "xmiss",
+    "units": "%",
+    "title": "Beam-Transmission",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "wetBTrans",
+    "units": "%",
+    "title": "Beam-Transmission",
+    "info": []
+  },
+  {
+    "aliases": [
+      "CStarTr0",
+      "CStarTr1",
+      "CStarTr2",
+      "CStarTr3",
+      "CStarTr4",
+      "CStarTr5"
+    ],
+    "name": "CStarTr",
+    "units": "%",
+    "title": "Beam-Transmission",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "CStarV",
+    "units": "V",
+    "title": "CStar-Voltage",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "lisstBC",
+    "units": "1/m",
+    "title": "Lisst",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "lisstOT",
+    "units": "%",
+    "title": "Lisst",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "lisstMD",
+    "units": "u",
+    "title": "Lisst",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "lisstTVC",
+    "units": "ul/l",
+    "title": "Lisst",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "parVolt",
+    "units": "",
+    "title": "PAR",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "sparVolt",
+    "units": "",
+    "title": "SPAR",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "cpar",
+    "units": "%",
+    "title": "PAR",
+    "info": []
+  },
+  {
+    "aliases": ["par1"],
+    "name": "par",
+    "units": "",
+    "title": "PAR",
+    "info": []
+  },
+  {
+    "aliases": ["par_log", "par/log"],
+    "name": "parlog",
+    "units": "umol photons * m^-2 * s^-1",
+    "title": "PAR",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "spar",
+    "units": "umol photons * m^-2 * s^-1",
+    "title": "SPAR",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "meth",
+    "units": "umol/l",
+    "title": "Methane",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "methT",
+    "units": "deg C",
+    "title": "Methane",
+    "info": []
+  },
+  {
+    "aliases": ["n2satML_L", "n2satML/L"],
+    "name": "n2satMLL",
+    "units": "ml/l",
+    "title": "Nitrogen",
+    "info": []
+  },
+  {
+    "aliases": ["n2satMg_L", "n2satMg/L"],
+    "name": "n2satMgL",
+    "units": "mg/l",
+    "title": "Nitrogen",
+    "info": []
+  },
+  {
+    "aliases": ["n2satum_kg", "n2satumol/kg", "n2satumol_kg"],
+    "name": "n2satumkg",
+    "units": "umol/kg",
+    "title": "Nitrogen",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "orp",
+    "units": "mV",
+    "title": "Oxidation-Reduction-Potential",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "ph",
+    "units": "",
+    "title": "pH",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "pHVolt",
+    "units": "",
+    "title": "pH",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "phInt",
+    "units": "",
+    "title": "pH Internal",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "phExt",
+    "units": "",
+    "title": "pH External",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "phIntVolt",
+    "units": "volts",
+    "title": "pH Internal Raw Voltage",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "phExtVolt",
+    "units": "volts",
+    "title": "pH External Raw Voltage",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "phTemperature",
+    "units": "deg C",
+    "title": "pH Reference Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "phTemperatureVolt",
+    "units": "volts",
+    "title": "pH Reference Temperature Raw Voltage",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "phTemperatureExternal",
+    "units": "deg C",
+    "title": "pH Reference External Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "phTemperatureExternalVolt",
+    "units": "volts",
+    "title": "pH Reference External Temperature Raw Voltage",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "phTemperatureInternal",
+    "units": "deg C",
+    "title": "pH Reference Internal Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "phTemperatureInternalVolt",
+    "units": "volts",
+    "title": "pH Reference Internal Temperature Raw Voltage",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "vk",
+    "units": "volts",
+    "title": "VK Counterelectrode Voltage",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "ib",
+    "units": "nano amps",
+    "title": "IB ISFET Body Current",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "ik",
+    "units": "nano amps",
+    "title": "IK Counterelectrode current",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "internalTemperatureCelsius",
+    "units": "deg C",
+    "title": "Internal Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "internalTemperatureCounts",
+    "units": "counts",
+    "title": "Internal Temperature",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "internalRelativeHumidity",
+    "units": "%",
+    "title": "Internal Relative Humidity",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "internalRelativeHumidityCounts",
+    "units": "counts",
+    "title": "Internal Relative Humidity",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "zaps",
+    "units": "nmol",
+    "title": "Zaps",
+    "info": []
+  },
+  {
+    "aliases": ["user", "user1", "user2", "user3", "user4", "user5"],
+    "name": null,
+    "units": "",
+    "title": "User-Defined-Variable",
+    "info": []
+  },
+  {
+    "aliases": ["upoly0", "upoly1", "upoly2", "upoly3", "upoly4", "upoly5"],
+    "name": "upoly",
+    "units": "",
+    "title": "User-Defined-Polynomial",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "polyVolt",
+    "units": "",
+    "title": "User-Defined-Polynomial",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": ["uexpo0", "uexpo1", "uexpo2", "uexpo3", "uexpo4", "uexpo5"],
+    "name": "uexpo",
+    "units": "",
+    "title": "User-Defined-Exponential",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "expoVolt",
+    "units": "",
+    "title": "User-Defined-Exponential",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "uequation",
+    "units": "",
+    "title": "User-Defined-Equation",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "uequationVolt",
+    "units": "",
+    "title": "User-Defined-Equation",
+    "info": ["Raw"]
+  },
+  {
+    "aliases": [],
+    "name": "altM",
+    "units": "m",
+    "title": "Altimeter",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "altF",
+    "units": "ft",
+    "title": "Altimeter",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "altV",
+    "units": "volts",
+    "title": "Altimeter",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "bct",
+    "units": "",
+    "title": "Bottom-Contact",
+    "info": []
+  },
+  {
+    "aliases": ["bpos", "HBBotCls", "nbf", "newpos"],
+    "name": null,
+    "units": "",
+    "title": "Water-Sampler",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "pumps",
+    "units": "",
+    "title": "Pumps",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "nbytes",
+    "units": "",
+    "title": "Byte-Count",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "modError",
+    "units": "",
+    "title": "Modulo-Error-Count",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "mod",
+    "units": "",
+    "title": "Modulo-Word",
+    "info": [],
+    "format": "%s"
+  },
+  {
+    "aliases": [],
+    "name": "scan",
+    "units": "",
+    "title": "Scan-Count",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "nbin",
+    "units": "",
+    "title": "Scan-Per-Bin",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_saA0", "absoluteSalinity"],
+    "name": "gswsa",
+    "units": "g/kg",
+    "title": "Absolute Salinity",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_deltasaA0", "absoluteSalinityAnomaly"],
+    "name": "gswdeltasa",
+    "units": "g/kg",
+    "title": "Absolute Salinity Anomaly",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_adlr0A", "adiabaticLapseRate", "gsw_adlrA0"],
+    "name": "gswadlr",
+    "units": "K/Pa",
+    "title": "Adiabatic Lapse Rate",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_ctA0", "conservativeTemperature"],
+    "name": "gswct",
+    "units": "deg C",
+    "title": "Conservative Temperature",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["gsw_ctfA0", "conservativeTemperatureFreezing"],
+    "name": "gswctf",
+    "units": "deg C",
+    "title": "Conservative Temperature Freezing",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["gsw_densityA0"],
+    "name": "gswdensity",
+    "units": "kg/m^3",
+    "title": "Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_sigma0A0"],
+    "name": "gswsigma0",
+    "units": "sigma-0, kg/m^3",
+    "title": "Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_sigma1A0"],
+    "name": "gswsigma1",
+    "units": "sigma-1, kg/m^3",
+    "title": "Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_sigma2A0"],
+    "name": "gswsigma2",
+    "units": "sigma-2, kg/m^3",
+    "title": "Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_sigma3A0"],
+    "name": "gswsigma3",
+    "units": "sigma-3, kg/m^3",
+    "title": "Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_sigma4A0"],
+    "name": "gswsigma4",
+    "units": "sigma-4, kg/m^3",
+    "title": "Density",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_dynenthA0", "dynamicEnthalpy"],
+    "name": "gswdynenth",
+    "units": "J/kg",
+    "title": "Dynamic Enthalpy",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_enthalpyA0", "enthalpy"],
+    "name": "gswenthalpy",
+    "units": "J/kg",
+    "title": "Enthalpy",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_entropyA0", "entropy"],
+    "name": "gswentropy",
+    "units": "J/kg/K",
+    "title": "Entropy",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_gravA", "gravity", "gsw_gravA0"],
+    "name": "gswgrav",
+    "units": "m/s^2",
+    "title": "Gravity",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_ieA0", "internalEnergy"],
+    "name": "gswie",
+    "units": "J/kg",
+    "title": "Internal Energy",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_icA0", "isentropicCompressibility"],
+    "name": "gswic",
+    "units": "1/Pa",
+    "title": "Isentropic Compressibility",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_lheA0", "latentHeatEvaporation"],
+    "name": "gswlhe",
+    "units": "J/kg",
+    "title": "Latent Heat Of Evaporation",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_lhmA0", "latentHeatMelting"],
+    "name": "gswlhm",
+    "units": "J/kg",
+    "title": "Latent Heat Of Melting",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_ptA0", "potentialTemperature"],
+    "name": "gswpt",
+    "units": "deg C",
+    "title": "Potential Temperature",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["gsw_sstarA0", "preformedSalinity"],
+    "name": "gswsstar",
+    "units": "g/kg",
+    "title": "Preformed Salinity",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_srA0", "referenceSalinity"],
+    "name": "gswsr",
+    "units": "g/kg",
+    "title": "Reference Salinity",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_betaA0", "salineContractionCoefficient"],
+    "name": "gswbeta",
+    "units": "kg/g",
+    "title": "Saline Contraction Coefficient",
+    "info": []
+  },
+  {
+    "aliases": ["gsw_ssA0", "soundSpeed"],
+    "name": "gswss",
+    "units": "m/s",
+    "title": "Sound Speed",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_specvolA0", "specificVolume"],
+    "name": "gswspecvol",
+    "units": "m^3/kg",
+    "title": "Specific Volume",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_svolanomA0", "specificVolumeAnomaly"],
+    "name": "gswsvolanom",
+    "units": "m^3/kg",
+    "title": "Specific Volume Anomaly",
+    "info": ["TEOS-10"]
+  },
+  {
+    "aliases": ["gsw_tfA0", "temperatureFreezing"],
+    "name": "gswtf",
+    "units": "deg C",
+    "title": "Temperature Freezing",
+    "info": ["ITS-90"]
+  },
+  {
+    "aliases": ["gsw_alphaA0", "thermalExpansionCoefficient"],
+    "name": "gswalpha",
+    "units": "1/K",
+    "title": "Thermal Expansion Coefficient",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "SUNAuM",
+    "units": "μM NO3",
+    "title": "Nitrate",
+    "info": []
+  },
+  {
+    "aliases": ["SUNAmgN/L"],
+    "name": "SUNAmgNL",
+    "units": "mgN/L",
+    "title": "Nitrogen",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "SUNAV",
+    "units": "V",
+    "title": "SUNA Raw Voltage",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering880", "ECOvoltageBackscattering880"],
+    "name": "ECObackscattering880",
+    "units": "",
+    "title": "ECO Backscattering 880",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering870", "ECOvoltageBackscattering870"],
+    "name": "ECObackscattering870",
+    "units": "",
+    "title": "ECO Backscattering 870",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering780", "ECOvoltageBackscattering780"],
+    "name": "ECObackscattering780",
+    "units": "",
+    "title": "ECO Backscattering 780",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering770", "ECOvoltageBackscattering770"],
+    "name": "ECObackscattering770",
+    "units": "",
+    "title": "ECO Backscattering 770",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering720", "ECOvoltageBackscattering720"],
+    "name": "ECObackscattering720",
+    "units": "",
+    "title": "ECO Backscattering 720",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering715", "ECOvoltageBackscattering715"],
+    "name": "ECObackscattering715",
+    "units": "",
+    "title": "ECO Backscattering 715",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering700", "ECOvoltageBackscattering700"],
+    "name": "ECObackscattering700",
+    "units": "",
+    "title": "ECO Backscattering 700",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering676", "ECOvoltageBackscattering676"],
+    "name": "ECObackscattering676",
+    "units": "",
+    "title": "ECO Backscattering 676",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering650", "ECOvoltageBackscattering650"],
+    "name": "ECObackscattering650",
+    "units": "",
+    "title": "ECO Backscattering 650",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering630", "ECOvoltageBackscattering630"],
+    "name": "ECObackscattering630",
+    "units": "",
+    "title": "ECO Backscattering 630",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering595", "ECOvoltageBackscattering595"],
+    "name": "ECObackscattering595",
+    "units": "",
+    "title": "ECO Backscattering 595",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering532", "ECOvoltageBackscattering532"],
+    "name": "ECObackscattering532",
+    "units": "",
+    "title": "ECO Backscattering 532",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering530", "ECOvoltageBackscattering530"],
+    "name": "ECObackscattering530",
+    "units": "",
+    "title": "ECO Backscattering 530",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering510", "ECOvoltageBackscattering510"],
+    "name": "ECObackscattering510",
+    "units": "",
+    "title": "ECO Backscattering 510",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering488", "ECOvoltageBackscattering488"],
+    "name": "ECObackscattering488",
+    "units": "",
+    "title": "ECO Backscattering 488",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering470", "ECOvoltageBackscattering470"],
+    "name": "ECObackscattering470",
+    "units": "",
+    "title": "ECO Backscattering 470",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering440", "ECOvoltageBackscattering440"],
+    "name": "ECObackscattering440",
+    "units": "",
+    "title": "ECO Backscattering 440",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialBackscattering412", "ECOvoltageBackscattering412"],
+    "name": "ECObackscattering412",
+    "units": "",
+    "title": "ECO Backscattering 412",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialFDOM", "ECOvoltageFDOM"],
+    "name": "ECOFDOM",
+    "units": "",
+    "title": "ECO FDOM",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialFLUR", "ECOvoltageFLUR"],
+    "name": "ECOFLUR",
+    "units": "",
+    "title": "ECO FLUR",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialFLRH", "ECOvoltageFLRH"],
+    "name": "ECOFLRH",
+    "units": "",
+    "title": "ECO FLRH",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialFLPE", "ECOvoltageFLPE"],
+    "name": "ECOFLPE",
+    "units": "",
+    "title": "ECO FLPE",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialFLPC", "ECOvoltageFLPC"],
+    "name": "ECOFLPC",
+    "units": "",
+    "title": "ECO FLPC",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialCHL435", "ECOvoltageCHL435"],
+    "name": "ECOCHL435",
+    "units": "",
+    "title": "ECO CHL-435",
+    "info": []
+  },
+  {
+    "aliases": ["ECOserialCHL470", "ECOvoltageCHL470"],
+    "name": "ECOCHL470",
+    "units": "",
+    "title": "ECO CHL-470",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "ECOserialUnknown",
+    "units": "",
+    "title": "ECO Unknown",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "SBE911ConfirmStatus",
+    "units": "",
+    "title": "G.O. 1015 water sampler interface confirm signal or manual pump control signal",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "SBE911ModemStatus",
+    "units": "",
+    "title": "CTD modem carrier sensed",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "flag",
+    "units": "",
+    "title": "Flag",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "errorFlag",
+    "units": "",
+    "title": "Error Flag",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "scanId",
+    "units": "",
+    "title": "Scan ID",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "castId",
+    "units": "",
+    "title": "Cast ID",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "bottleId",
+    "units": "",
+    "title": "Bottle Position",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "bottleVerification",
+    "units": "",
+    "title": "Bottle Verification",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "rawScan",
+    "units": "",
+    "title": "Raw Scan",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "marked",
+    "units": "",
+    "title": "Marked",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "metadata",
+    "units": "",
+    "title": "Metadata",
+    "info": []
+  }
 ]
