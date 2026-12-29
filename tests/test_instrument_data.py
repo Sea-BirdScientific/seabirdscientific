@@ -1023,6 +1023,102 @@ class TestReadHexSensorLayout:
             si.batch_convert_hex_to_dec(["000001000002000003"], sensor_layout)
 
 
+class TestReadHexFileClippedScan:
+    @pytest.mark.parametrize(
+        "file_name, sub_model, sensor_ids",
+        [
+            (
+                "19plus_V2_CTD_nmea_data.hex",
+                si.SubModel.SBE19Plus,
+                [
+                    si.SensorID.TEMPERATURE,
+                    si.SensorID.CONDUCTIVITY,
+                    si.SensorID.STRAIN_GAUGE_PRESSURE,
+                    si.SensorID.STRAIN_GAUGE_PRESSURE_TEMPERATURE,
+                    si.SensorID.VOLTAGE_0,
+                    si.SensorID.VOLTAGE_1,
+                    si.SensorID.NMEA_LATITUDE,
+                    si.SensorID.NMEA_LONGITUDE,
+                    si.SensorID.NMEA_STATUS_AND_SIGN,
+                    si.SensorID.NMEA_DATE_TIME,
+                ],
+            ),
+            (
+                "911plus_2401002.hex",
+                si.SubModel.SBE911Plus,
+                [
+                    si.SensorID.TEMPERATURE,
+                    si.SensorID.CONDUCTIVITY,
+                    si.SensorID.DIGIQUARTZ_PRESSURE,
+                    si.SensorID.TEMPERATURE,
+                    si.SensorID.CONDUCTIVITY,
+                    si.SensorID.VOLTAGE_0,
+                    si.SensorID.VOLTAGE_1,
+                    si.SensorID.VOLTAGE_2,
+                    si.SensorID.VOLTAGE_3,
+                    si.SensorID.VOLTAGE_4,
+                    si.SensorID.VOLTAGE_5,
+                    si.SensorID.VOLTAGE_6,
+                    si.SensorID.VOLTAGE_7,
+                    si.SensorID.SPAR_LINEAR,
+                    si.SensorID.NMEA_LATITUDE,
+                    si.SensorID.NMEA_LONGITUDE,
+                    si.SensorID.NMEA_STATUS_AND_SIGN,
+                    si.SensorID.DIGIQUARTZ_PRESSURE_TEMPERATURE,
+                    si.SensorID.SBE911_DIAGNOSTICS,
+                    si.SensorID.DATA_INTEGRITY,
+                    si.SensorID.INSTRUMENT_DATE_TIME,
+                ],
+            ),
+            (
+                "SBE37SMP-ODO-RS232_03711459_2023_08_11.hex",
+                si.SubModel.SBE37SMPODO,
+                [
+                    si.SensorID.TEMPERATURE,
+                    si.SensorID.CONDUCTIVITY,
+                    si.SensorID.SBE63_DISSOLVED_OXYGEN_PHASE,
+                    si.SensorID.SBE63_DISSOLVED_OXYGEN_TEMPERATURE,
+                    si.SensorID.STRAIN_GAUGE_PRESSURE,
+                    si.SensorID.STRAIN_GAUGE_PRESSURE_TEMPERATURE,
+                    si.SensorID.INSTRUMENT_DATE_TIME,
+                ],
+            ),
+        ],
+    )
+    def test_sample_files(self, tmp_path, file_name, sub_model, sensor_ids):
+        lines = (test_data / file_name).read_text().splitlines()
+        first_scan = next(n for n, line in enumerate(lines) if line.startswith("*END*")) + 1
+        self.check_clipped_scan(
+            tmp_path, lines[first_scan : first_scan + 5], sub_model, sensor_ids
+        )
+
+    def test_humidity_and_internal_temperature(self, tmp_path):
+        # these are shifted left 4 bits, which also needs integers
+        self.check_clipped_scan(
+            tmp_path,
+            ["123456", "123457", "123458", "123459", "12345A"],
+            si.SubModel.SeapHox2,
+            [si.SensorID.RELATIVE_HUMIDITY, si.SensorID.INTERNAL_TEMPERATURE],
+        )
+
+    @staticmethod
+    def check_clipped_scan(tmp_path, scans, sub_model, sensor_ids):
+        """Clips the third scan. It should be NaN and the others unchanged."""
+        file_path = tmp_path / "scans.hex"
+        file_path.write_text("\n".join(["*END*", *scans]))
+        expected = si.read_hex_file(file_path, sub_model, sensor_ids)
+
+        scans = [*scans[:2], scans[2][:-4], *scans[3:]]
+        file_path.write_text("\n".join(["*END*", *scans]))
+        result = si.read_hex_file(file_path, sub_model, sensor_ids)
+
+        assert list(result) == list(expected)
+        for key in result:
+            assert result[key].isnull().values.tolist() == [False, False, True, False, False]
+            valid = [0, 1, 3, 4]
+            np.testing.assert_array_equal(result[key][valid], expected[key][valid])
+
+
 class TestReadHexFileSpeed:
     def test_read_911plus_hex_file_speed(self):
         sensor_ids = [
