@@ -994,6 +994,31 @@ class TestReadHexSensorLayout:
         for key, values in result.items():
             np.testing.assert_equal(values, expected[key])
 
+    # the characters just outside 0-9 and A-F, plus a space, a letter and one that isn't ASCII
+    @pytest.mark.parametrize("character", ["/", ":", "@", "G", " ", "z", "é"])
+    def test_non_hex_character(self, character):
+        sensor_layout = si._build_hex_sensor_layout(
+            [si.SensorID.TEMPERATURE, si.SensorID.CONDUCTIVITY], si.SubModel.SBE37SM
+        )
+
+        result = si.batch_convert_hex_to_dec(
+            [
+                "09afAF000002",
+                f"0000{character}1000002",
+                "00000100000200",  # a longer scan must not affect the valid ones
+                "000001000002",
+            ],
+            sensor_layout,
+        )
+
+        expected = {
+            f"{si.SensorID.TEMPERATURE.value}_0": [0x09AFAF, np.nan, np.nan, 1],
+            f"{si.SensorID.CONDUCTIVITY.value}_0": [2, np.nan, np.nan, 2],
+        }
+        assert list(result) == list(expected)
+        for key, values in result.items():
+            np.testing.assert_equal(values, expected[key])
+
     def test_short_sensor_layout(self):
         # test if error is thrown when the sensor_layout is short (missing a sensor)
         sensor_layout = si._build_hex_sensor_layout(
@@ -1195,6 +1220,19 @@ class TestReadHexFile:
         assert scans == 15
         assert elapsed < 0.1  # seconds
         assert not dataset[f"{si.SensorID.TEMPERATURE.value}_0"].isnull().any()
+
+    def test_corrupt_byte(self, tmp_path):
+        file_path = tmp_path / "scans.hex"
+        file_path.write_bytes(b"*END*\n000001000002\n0000\xff1000002\n000003000004\n")
+
+        dataset = si.read_hex_file(
+            file_path,
+            si.SubModel.SBE37SM,
+            [si.SensorID.TEMPERATURE, si.SensorID.STRAIN_GAUGE_PRESSURE],
+        )
+
+        temperature = dataset[f"{si.SensorID.TEMPERATURE.value}_0"].values
+        np.testing.assert_equal(temperature, [1, np.nan, 3])
 
 
 class TestHexFromDecimal:
