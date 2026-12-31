@@ -23,3 +23,4 @@ accept and merge pull requests.
 | Peter Jansen | [petejan](https://github.com/petejan) |
 | Eleanor Frajka-Williams | [eleanorfrajka](https://github.com/eleanorfrajka) |
 | Webb Pinner | [webbpinner](https://github.com/webbpinner) |
+| Will Binns | [wbnns](https://github.com/wbnns) |

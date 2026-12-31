@@ -789,6 +789,17 @@ def _apply_transforms(
     :return: a dictionary of output key to raw value
     """
 
+    # Scans with the wrong hex length are NaN in every column, which makes the
+    # columns float. Some transforms need integers, so use 0 for those scans
+    # here and set them back to NaN (NaT for times) after the transforms.
+    invalid_rows = np.isnan(next(iter(columns.values())))
+    has_invalid_rows = np.any(invalid_rows)
+    if has_invalid_rows:
+        columns = {
+            key: np.where(invalid_rows, 0, column).astype(np.int64)
+            for key, column in columns.items()
+        }
+
     for sensor_id, key, hex_length in sensor_layout:
         # -------- Internal Sensors  ---------
         if (  # noqa: SIM114
@@ -958,6 +969,12 @@ def _apply_transforms(
             columns[str(SensorID.SBE911_CONFIRM_STATUS.value)] = (columns[key] >> 2) & 1
             columns[str(SensorID.SBE911_MODEM_STATUS.value)] = (columns[key] >> 3) & 1
             columns.pop(key)
+
+    if has_invalid_rows:
+        for key, column in columns.items():
+            is_time = np.issubdtype(column.dtype, np.datetime64)
+            missing = np.datetime64("NaT", "s") if is_time else np.nan
+            columns[key] = np.where(invalid_rows, missing, column)
 
     return columns
 
