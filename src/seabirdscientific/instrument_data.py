@@ -603,7 +603,8 @@ def read_hex_file(
 
     data_lines = []
 
-    with open(filepath, mode="r") as file:
+    # Replace bytes that can't be decoded, so that only their scan is affected
+    with open(filepath, mode="r", errors="replace") as file:
         for line in file:
             if line.startswith("*END*"):
                 data_lines = file.readlines()
@@ -720,6 +721,7 @@ def batch_convert_hex_to_dec(
     """
     Processes all lines at once using NumPy.
     Splits and converts fixed-length hex data to decimal columns at maximum speed.
+    Scans with the wrong length or a character that isn't hex are NaN in every column.
     """
     # Clean and convert your raw text lines into a NumPy string array
     # Stripping and casting to an 'S' (byte-string) type drops Python string overhead
@@ -727,7 +729,6 @@ def batch_convert_hex_to_dec(
     # (e.g. the SBE911 system time appended by the computer is lowercase)
     cleaned_lines = [line.strip().upper() for line in lines]
 
-    # Find rows that are wrong hex length
     expected_len = sum(hex_length for _, _, hex_length in sensor_layout)
     line_lengths = np.array([len(line) for line in cleaned_lines])
 
@@ -738,15 +739,22 @@ def batch_convert_hex_to_dec(
             f"but the first input line contains {line_lengths[0]}"
         )
 
-    invalid_rows = line_lengths != expected_len
-    has_invalid_rows = np.any(invalid_rows)
-
     max_len = max(len(s) for s in cleaned_lines)
-    arr = np.array(cleaned_lines, dtype=f"S{max_len}")
+    # Characters that aren't ASCII become "?", which isn't hex either
+    ascii_lines = [line.encode("ascii", errors="replace") for line in cleaned_lines]
+    arr = np.array(ascii_lines, dtype=f"S{max_len}")
 
     # View the data as raw byte characters (columns)
     # This turns a list of strings into a 2D matrix of individual characters
     char_matrix = arr.view(np.uint8).reshape(len(arr), -1)
+
+    # Find rows that are the wrong length or have a character that isn't hex.
+    # Only check up to the expected length, since a longer row pads the others
+    scan_chars = char_matrix[:, :expected_len]
+    is_digit = (scan_chars >= ord("0")) & (scan_chars <= ord("9"))
+    is_hex_letter = (scan_chars >= ord("A")) & (scan_chars <= ord("F"))
+    invalid_rows = (line_lengths != expected_len) | ~np.all(is_digit | is_hex_letter, axis=1)
+    has_invalid_rows = np.any(invalid_rows)
 
     results = {}
     offset = 0
@@ -789,9 +797,10 @@ def _apply_transforms(
     :return: a dictionary of output key to raw value
     """
 
-    # Scans with the wrong hex length are NaN in every column, which makes the
-    # columns float. Some transforms need integers, so use 0 for those scans
-    # here and set them back to NaN (NaT for times) after the transforms.
+    # Scans with the wrong length or a character that isn't hex are NaN in every
+    # column, which makes the columns float. Some transforms need integers, so
+    # use 0 for those scans here and set them back to NaN (NaT for times) after
+    # the transforms.
     invalid_rows = np.isnan(next(iter(columns.values())))
     has_invalid_rows = np.any(invalid_rows)
     if has_invalid_rows:
