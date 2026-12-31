@@ -2236,49 +2236,49 @@
     "aliases": ["user", "user1", "user2", "user3", "user4", "user5"],
     "name": null,
     "units": "",
-    "title": "User-Defined-Variable",
+    "title": "User Defined Variable",
     "info": []
   },
   {
     "aliases": ["upoly0", "upoly1", "upoly2", "upoly3", "upoly4", "upoly5"],
     "name": "upoly",
     "units": "",
-    "title": "User-Defined-Polynomial",
+    "title": "User Defined Polynomial",
     "info": []
   },
   {
     "aliases": [],
     "name": "polyVolt",
     "units": "",
-    "title": "User-Defined-Polynomial",
+    "title": "User Defined Polynomial",
     "info": ["Raw"]
   },
   {
     "aliases": ["uexpo0", "uexpo1", "uexpo2", "uexpo3", "uexpo4", "uexpo5"],
     "name": "uexpo",
     "units": "",
-    "title": "User-Defined-Exponential",
+    "title": "User Defined Exponential",
     "info": []
   },
   {
     "aliases": [],
     "name": "expoVolt",
     "units": "",
-    "title": "User-Defined-Exponential",
+    "title": "User Defined Exponential",
     "info": ["Raw"]
   },
   {
     "aliases": [],
     "name": "uequation",
     "units": "",
-    "title": "User-Defined-Equation",
+    "title": "User Defined Equation",
     "info": []
   },
   {
     "aliases": [],
     "name": "uequationVolt",
     "units": "",
-    "title": "User-Defined-Equation",
+    "title": "User Defined Equation",
     "info": ["Raw"]
   },
   {
@@ -2306,14 +2306,14 @@
     "aliases": [],
     "name": "bct",
     "units": "",
-    "title": "Bottom-Contact",
+    "title": "Bottom Contact",
     "info": []
   },
   {
     "aliases": ["bpos", "HBBotCls", "nbf", "newpos"],
     "name": null,
     "units": "",
-    "title": "Water-Sampler",
+    "title": "Water Sampler",
     "info": []
   },
   {
@@ -2327,21 +2327,21 @@
     "aliases": [],
     "name": "nbytes",
     "units": "",
-    "title": "Byte-Count",
+    "title": "Byte Count",
     "info": []
   },
   {
     "aliases": [],
     "name": "modError",
     "units": "",
-    "title": "Modulo-Error-Count",
+    "title": "Modulo Error Count",
     "info": []
   },
   {
     "aliases": [],
     "name": "mod",
     "units": "",
-    "title": "Modulo-Word",
+    "title": "Modulo Word",
     "info": [],
     "format": "%s"
   },
@@ -2349,14 +2349,14 @@
     "aliases": [],
     "name": "scan",
     "units": "",
-    "title": "Scan-Count",
+    "title": "Scan Count",
     "info": []
   },
   {
     "aliases": [],
     "name": "nbin",
     "units": "",
-    "title": "Scan-Per-Bin",
+    "title": "Scan Per Bin",
     "info": []
   },
   {

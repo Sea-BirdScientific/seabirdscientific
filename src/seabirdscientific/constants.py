@@ -32,6 +32,10 @@ OXYGEN_PHASE_TO_VOLTS = 39.457071
 PSI_TO_DBAR = 0.6894759
 #: [J K^{-1} mol^{-1}] Gas constant from CODATA 2022
 R = 8.314462618
+#: Number of values in the cyclical SBE 911plus modulo count (0 to 255)
+SBE911_MODULO_COUNT_SIZE = 256
+#: [Hz] Scan rate of the SBE 911plus
+SBE911_SCAN_RATE = 24
 #: [dbar] Atmospheric pressure at sea level
 SEA_LEVEL_PRESSURE_DBAR = 10.1325
 #: [psi] Atmospheric pressure at sea level, for converting between absolute and gauge pressure

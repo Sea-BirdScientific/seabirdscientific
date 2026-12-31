@@ -1786,6 +1786,32 @@ def derive_acceleration(
     return acceleration
 
 
+def derive_modulo_error_count(modulo: np.ndarray, sample_interval: float) -> np.ndarray:
+    """Derives the modulo error count, a running count of gaps in the
+    SBE 911plus modulo count.
+
+    The modulo count cycles from 0 to 255, increasing by one for every
+    scan the instrument sends. Each gap adds one to the error count
+    regardless of how many scans it spans, matching SBE Data Processing.
+
+    :param modulo: Modulo count of each scan. Scans that could not be
+        read are NaN; they still hold a place in the sequence, so they
+        are not counted as gaps
+    :param sample_interval: Sample interval in seconds, longer than 1/24
+        when the deck unit averages scans
+
+    :return: np.ndarray of the number of gaps up to and including each scan
+    """
+    scans_averaged = max(1, round(sample_interval * const.SBE911_SCAN_RATE))
+    readable = np.flatnonzero(~np.isnan(modulo))
+    expected_change = np.diff(readable) * scans_averaged
+    is_gap = (np.diff(modulo[readable]) - expected_change) % const.SBE911_MODULO_COUNT_SIZE != 0
+
+    errors = np.zeros(len(modulo))
+    errors[readable[1:]] = is_gap
+    return np.cumsum(errors)
+
+
 def derive_oxygen_saturation_gg(
     temperature: np.ndarray,
     salinity: np.ndarray,
