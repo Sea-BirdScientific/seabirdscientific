@@ -1151,13 +1151,18 @@ def find_upcast(
 def trim(
     dataframe: pd.DataFrame,
     control: str,
-    start: float,
-    end: float,
+    start: float | str | np.datetime64 | pd.Timestamp,
+    end: float | str | np.datetime64 | pd.Timestamp,
 ) -> pd.DataFrame:
     """Return a dataframe trimmed to the rows within a control-variable range.
 
     Rows outside the range are dropped and the index is reset so positional
     access stays contiguous. The input dataframe is not modified.
+
+    Date/time control columns, either datetime64 or ISO 8601 strings such
+    as "2024-01-02T03:04:05", are compared as date/times. For these, start
+    and end may be ISO 8601 strings or datetime values. Rows whose date/time
+    cannot be parsed are dropped.
 
     :param dataframe: The dataframe to trim
     :param control: The name of the column to trim by, or "scan" to
@@ -1170,10 +1175,31 @@ def trim(
         scans = np.arange(len(dataframe))
         mask = (scans >= max(0, start - 1)) & (scans < end)
     else:
-        control_values = dataframe[control].to_numpy()
-        mask = (control_values >= start) & (control_values <= end)
+        column = dataframe[control]
+        if _is_date_time(column):
+            control_values = pd.to_datetime(column, format="ISO8601", errors="coerce")
+            start = pd.to_datetime(start, format="ISO8601")
+            end = pd.to_datetime(end, format="ISO8601")
+            mask = ((control_values >= start) & (control_values <= end)).to_numpy()
+        else:
+            control_values = column.to_numpy()
+            mask = (control_values >= start) & (control_values <= end)
 
     return dataframe.loc[mask].reset_index(drop=True)
+
+
+def _is_date_time(column: pd.Series) -> bool:
+    """Return True if a column holds date/times, either as datetime64
+    values or as strings, e.g. ISO 8601 "2024-01-02T03:04:05".
+
+    :param column: The column to check
+    :return: True if the column holds date/times
+    """
+    if pd.api.types.is_datetime64_any_dtype(column):
+        return True
+    if column.dtype.kind not in "OSU":
+        return False
+    return any(isinstance(value, str) for value in column)
 
 
 def split(
