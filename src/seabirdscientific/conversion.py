@@ -1812,6 +1812,22 @@ def derive_modulo_error_count(modulo: np.ndarray, sample_interval: float) -> np.
     return np.cumsum(errors)
 
 
+def derive_sensor_difference(primary: np.ndarray, secondary: np.ndarray) -> np.ndarray:
+    """Derives the difference between two sensors measuring the same
+    parameter, for checking that redundant sensors agree.
+
+    The primary sensor is subtracted from the secondary sensor, matching
+    SBE Data Processing (for example T2-T1 and C2-C1).
+
+    :param primary: Values from the primary sensor (replicate 0)
+    :param secondary: Values from the secondary sensor (replicate 1), in
+        the same units as primary
+
+    :return: np.ndarray of secondary minus primary for each scan
+    """
+    return np.asarray(secondary, dtype=float) - np.asarray(primary, dtype=float)
+
+
 def derive_oxygen_saturation_gg(
     temperature: np.ndarray,
     salinity: np.ndarray,

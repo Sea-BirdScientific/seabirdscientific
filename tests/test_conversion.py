@@ -1445,6 +1445,27 @@ class TestDeriveModuloErrorCount:
         assert errors.tolist() == expected
 
 
+class TestDeriveSensorDifference:
+    def test_subtracts_primary_from_secondary(self):
+        primary = np.array([10.0, 10.5, 11.0])
+        secondary = np.array([10.25, 10.5, 10.0])
+        difference = dc.derive_sensor_difference(primary, secondary)
+        assert difference.tolist() == [0.25, 0.0, -1.0]
+
+    def test_missing_values_stay_missing(self):
+        primary = np.array([1.0, np.nan, 3.0])
+        secondary = np.array([np.nan, 2.0, 3.5])
+        difference = dc.derive_sensor_difference(primary, secondary)
+        assert np.array_equal(difference, [np.nan, np.nan, 0.5], equal_nan=True)
+
+    def test_inputs_are_not_modified(self):
+        primary = np.array([1.0, 2.0])
+        secondary = np.array([3.0, 5.0])
+        dc.derive_sensor_difference(primary, secondary)
+        assert primary.tolist() == [1.0, 2.0]
+        assert secondary.tolist() == [3.0, 5.0]
+
+
 class TestDeriveOxygenSaturation:
     cnv_path = test_data / "SBE19plus_01906398_2019_07_15_0033-seasoft-convert-Ox-Sat.cnv"
 
