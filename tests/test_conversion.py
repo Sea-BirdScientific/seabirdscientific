@@ -1422,6 +1422,29 @@ class TestDeriveDescentRateAcceleration:
         assert np.allclose(acc_f, source_data["accF"].values, rtol=0, atol=1e-1)
 
 
+class TestDeriveModuloErrorCount:
+    @pytest.mark.parametrize(
+        "modulo, scans_averaged, expected",
+        [
+            pytest.param([254, 255, 0, 1], 1, [0, 0, 0, 0], id="rollover"),
+            pytest.param([1, 2, 4, 5], 1, [0, 0, 1, 1], id="one scan dropped"),
+            pytest.param([1, 2, 50, 51], 1, [0, 0, 1, 1], id="long gap counts once"),
+            pytest.param([253, 255, 0, 3], 1, [0, 1, 1, 2], id="gaps accumulate"),
+            pytest.param([7, 7, 8], 1, [0, 1, 1], id="repeated count"),
+            pytest.param([252, 0, 4, 12], 4, [0, 0, 0, 1], id="averaged scans"),
+            pytest.param([1, np.nan, 3, 4], 1, [0, 0, 0, 0], id="unreadable scan"),
+            pytest.param([1, np.nan, 4, 5], 1, [0, 0, 1, 1], id="unreadable scan and gap"),
+            pytest.param([np.nan, np.nan], 1, [0, 0], id="nothing readable"),
+            pytest.param([], 1, [], id="empty"),
+        ],
+    )
+    def test_counts_gaps(self, modulo, scans_averaged, expected):
+        # SeaSoft writes a 1/24 second interval as 0.0416667
+        sample_interval = round(scans_averaged / 24, 7)
+        errors = dc.derive_modulo_error_count(np.array(modulo, dtype=float), sample_interval)
+        assert errors.tolist() == expected
+
+
 class TestDeriveOxygenSaturation:
     cnv_path = test_data / "SBE19plus_01906398_2019_07_15_0033-seasoft-convert-Ox-Sat.cnv"
 
