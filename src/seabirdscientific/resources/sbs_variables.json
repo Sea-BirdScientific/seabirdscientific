@@ -134,28 +134,28 @@
     "aliases": ["T2-T190C"],
     "name": "tdiff90C",
     "units": "deg C",
-    "title": "Temperature-Difference",
+    "title": "Temperature Difference",
     "info": ["ITS-90"]
   },
   {
     "aliases": ["T2-T190F"],
     "name": "tdiff90F",
     "units": "deg F",
-    "title": "Temperature-Difference",
+    "title": "Temperature Difference",
     "info": ["ITS-90"]
   },
   {
     "aliases": ["T2-T168C"],
     "name": "tdiff68C",
     "units": "deg C",
-    "title": "Temperature-Difference",
+    "title": "Temperature Difference",
     "info": ["IPTS-68"]
   },
   {
     "aliases": ["T2-T168F"],
     "name": "tdiff68F",
     "units": "deg F",
-    "title": "Temperature-Difference",
+    "title": "Temperature Difference",
     "info": ["IPTS-68"]
   },
   {
@@ -218,21 +218,21 @@
     "aliases": ["C2-C1S/m"],
     "name": "cdiffSm",
     "units": "S/m",
-    "title": "Conductivity-Difference",
+    "title": "Conductivity Difference",
     "info": []
   },
   {
     "aliases": ["C2-C1mS/cm"],
     "name": "cdiffmScm",
     "units": "mS/cm",
-    "title": "Conductivity-Difference",
+    "title": "Conductivity Difference",
     "info": []
   },
   {
     "aliases": ["C2-C1uS/cm"],
     "name": "cdiffuScm",
     "units": "μS/cm",
-    "title": "Conductivity-Difference",
+    "title": "Conductivity Difference",
     "info": []
   },
   {
@@ -794,7 +794,7 @@
     "aliases": ["secS-priS"],
     "name": "psaldiff",
     "units": "PSU",
-    "title": "Salinity",
+    "title": "Salinity Difference",
     "info": ["EOS-80"]
   },
   {
@@ -1245,36 +1245,71 @@
     "aliases": ["sbeox0ML_Ldiff", "sbeox0ML/Ldiff"],
     "name": "sbeoxMLLdiff",
     "units": "ml/l",
-    "title": "Oxygen",
-    "info": ["Difference", "SBE43"]
+    "title": "Oxygen Difference",
+    "info": []
   },
   {
     "aliases": ["sbeox0Mg_Ldiff", "sbeox0Mg/Ldiff"],
     "name": "sbeoxMgLdiff",
     "units": "mg/l",
-    "title": "Oxygen",
-    "info": ["Difference", "SBE43"]
+    "title": "Oxygen Difference",
+    "info": []
   },
   {
     "aliases": ["sbeox0PSdiff"],
     "name": "sbeoxPSdiff",
     "units": "% saturation",
-    "title": "Oxygen",
-    "info": ["Difference", "SBE43"]
+    "title": "Oxygen Difference",
+    "info": []
   },
   {
     "aliases": ["sbeox0Mm_Kgdiff", "sbeox0Mm/Kgdiff"],
     "name": "sbeoxMmKgdiff",
     "units": "umol/kg",
-    "title": "Oxygen",
-    "info": ["Difference", "SBE43"]
+    "title": "Oxygen Difference",
+    "info": []
   },
   {
     "aliases": ["sbeox0Mm_Ldiff", "sbeox0Mm/Ldiff"],
     "name": "sbeoxMmLdiff",
     "units": "umol/l",
-    "title": "Oxygen",
-    "info": ["Difference", "SBE43"]
+    "title": "Oxygen Difference",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sbeopoxMLLdiff",
+    "units": "ml/l",
+    "title": "Oxygen Difference",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sbeopoxMgLdiff",
+    "units": "mg/l",
+    "title": "Oxygen Difference",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sbeopoxPSdiff",
+    "units": "% saturation",
+    "title": "Oxygen Difference",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sbeopoxumKgdiff",
+    "units": "umol/kg",
+    "title": "Oxygen Difference",
+    "info": []
+  },
+  {
+    "aliases": [],
+    "name": "sbeopoxumLdiff",
+    "units": "umol/l",
+    "title": "Oxygen Difference",
+    "info": []
   },
   {
     "aliases": ["sbeoxpd1"],
